@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Màn đăng nhập: nửa trái là thương hiệu (xanh), nửa phải là form. Giữ nguyên các fx:id và handler của LoginController. -->
+
+<HBox prefHeight="540.0" prefWidth="860.0" styleClass="root-pane" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vn.edu.uet.Controller.LoginController">
+
+    <!-- Nửa phải: form đăng nhập -->
+    <VBox alignment="CENTER" spacing="14" styleClass="auth-form" HBox.hgrow="ALWAYS">
+        <padding>
+            <Insets bottom="40" left="60" right="60" top="40" />
+        </padding>
+
+        <Label styleClass="auth-title" text="Đăng nhập" />
+        <Label styleClass="subtitle" text="Đăng nhập để truy cập hệ thống đấu giá" />
+
+        <VBox maxWidth="340" spacing="6">
+            <Label styleClass="field-label" text="Tên đăng nhập" />
+            <TextField fx:id="txtUsername" maxWidth="Infinity" promptText="Nhập tên đăng nhập..." />
+        </VBox>
+
+        <VBox maxWidth="340" spacing="6">
+            <Label styleClass="field-label" text="Mật khẩu" />
+            <PasswordField fx:id="txtPassword" maxWidth="Infinity" promptText="Nhập mật khẩu..." />
+        </VBox>
+
+        <Button fx:id="btnLogin" defaultButton="true" maxWidth="340" onAction="#onLoginButtonClick" prefWidth="340" styleClass="primary-button" text="Đăng nhập" />
+
+        <Label fx:id="labelMessage" maxWidth="340" textAlignment="CENTER" wrapText="true" />
+
+        <HBox alignment="CENTER" spacing="4">
+            <Label styleClass="subtitle" text="Bạn chưa có tài khoản?" />
+            <Hyperlink onAction="#onRegisterLinkClick" text="Đăng ký" />
+        </HBox>
+    </VBox>
+</HBox>

@@ -27,7 +27,6 @@
                 <Label text="Danh sách phiên đấu giá" styleClass="title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="welcomeLabel" styleClass="subtitle"/>
-<!--                <Button text="Đăng xuất" styleClass="secondary-button" onAction="#handleLogout"/>-->
             </HBox>
 
             <!-- Thanh tìm kiếm / lọc / làm mới -->

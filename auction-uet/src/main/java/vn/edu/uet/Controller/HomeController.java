@@ -8,13 +8,23 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import vn.edu.uet.Service.AppService;
+import vn.edu.uet.model.User;
 
 import java.io.IOException;
 
 public class HomeController {
 
+    private static final String AUCTION_LIST = "/fxml/AuctionList.fxml";
+    private static final String COMING_SOON = "/fxml/ComingSoon.fxml";
+
+    private static final String STYLE_ITEM = "nav-item";
+    private static final String STYLE_ITEM_ACTIVE = "nav-item-active";
     @FXML
-    private Label userLabel;
+    private Label avatarLabel;
+
+    @FXML
+    private Label labelWelcome;
 
     @FXML
     private VBox menuBox;
@@ -27,51 +37,60 @@ public class HomeController {
 
     @FXML
     public void initialize() {
-        userLabel.setText("Xin chào");
+        // LoginController đã lưu người dùng trong AuthService trước khi mở màn này
+        User user = AppService.getAuthService().getCurrentUser();
+        if (user != null) {
+            String name = user.getUsername();
+            avatarLabel.setText(name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase());
+            labelWelcome.setText(name + " (" + user.getRole() + ")");
+        }
 
-        // Tạo nút menu "Phiên đấu giá" (sau này nhóm có thể thêm các nút khác vào menuBox)
-        Button btnAuctions = createMenuButton("Phiên đấu giá", "/fxml/AuctionList.fxml");
-        menuBox.getChildren().add(btnAuctions);
+        Button first = createMenuButton("Phiên đấu giá", AUCTION_LIST);
+        createMenuButton("Sản phẩm của tôi", COMING_SOON);
+        createMenuButton("Lượt đấu của tôi", COMING_SOON);
+        createMenuButton("Tài khoản", COMING_SOON);
 
-        // Tự động mở sẵn trang Danh sách phiên đấu giá khi vừa vào Home
-        selectMenu(btnAuctions, "/fxml/AuctionList.fxml");
+        selectMenu(first, AUCTION_LIST);
     }
 
     private Button createMenuButton(String title, String fxmlPath) {
         Button button = new Button(title);
-        button.getStyleClass().add("nav-button");
         button.setMaxWidth(Double.MAX_VALUE);
+        button.getStyleClass().add(STYLE_ITEM);
         button.setOnAction(e -> selectMenu(button, fxmlPath));
+        menuBox.getChildren().add(button);
         return button;
     }
 
     private void selectMenu(Button button, String fxmlPath) {
         if (activeButton != null) {
-            activeButton.getStyleClass().remove("nav-button-active");
+            activeButton.getStyleClass().remove(STYLE_ITEM_ACTIVE);
         }
         activeButton = button;
-        if (!activeButton.getStyleClass().contains("nav-button-active")) {
-            activeButton.getStyleClass().add("nav-button-active");
+        if (!activeButton.getStyleClass().contains(STYLE_ITEM_ACTIVE)) {
+            activeButton.getStyleClass().add(STYLE_ITEM_ACTIVE);
         }
         loadPage(fxmlPath);
     }
 
     private void loadPage(String fxmlPath) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            Parent page = loader.load();
+            var resource = getClass().getResource(fxmlPath);
+            if (resource == null) {
+                System.out.println("Không tìm thấy file FXML: " + fxmlPath);
+                return;
+            }
+            Parent page = FXMLLoader.load(resource);
             contentPane.getChildren().setAll(page);
         } catch (IOException e) {
+            System.out.println("Không tải được trang: " + fxmlPath);
             e.printStackTrace();
         }
     }
 
     @FXML
     private void handleLogout() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Đăng xuất");
-        alert.setHeaderText(null);
-        alert.setContentText("Bạn đã bấm Đăng xuất!");
-        alert.showAndWait();
+        AppService.getAuthService().logout();
+        AppService.navigate("/fxml/Login.fxml", contentPane);
     }
 }

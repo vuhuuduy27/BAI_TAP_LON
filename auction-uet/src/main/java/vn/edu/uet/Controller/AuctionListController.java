@@ -6,19 +6,12 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.stage.Stage;
 import vn.edu.uet.manager.AuctionManager;
 import vn.edu.uet.model.Auction;
 import vn.edu.uet.model.AuctionStatus;
-import vn.edu.uet.model.Bid;
-import vn.edu.uet.model.Item;
-
 import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -156,7 +149,7 @@ public class AuctionListController {
             detailButton.disableProperty().bind(auctionTable.getSelectionModel().selectedItemProperty().isNull());
         }
 
-        // ------------------------------------------------------------------ 2. Tìm kiếm & Lọc
+        // Hàm tìm kiếm (lọc)
 
         private void applyFilter() {
             String keyword = searchField.getText() == null ? "" : searchField.getText().trim().toLowerCase();
@@ -175,7 +168,7 @@ public class AuctionListController {
             });
             updateCount();
         }
-
+        // Hiển thị số phiên
         private void updateCount() {
             countLabel.setText("Hiển thị " + filteredAuctions.size() + " / " + auctions.size() + " phiên");
         }
@@ -247,13 +240,5 @@ public class AuctionListController {
             errorLabel.setVisible(false);
             errorLabel.setManaged(false);
         }
-        // Hàm xử lý đăng xuất
-        @FXML
-        private void handleLogout(){
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Đăng xuất");
-            alert.setHeaderText(null);
-            alert.setContentText("Đã bấm nút Đăng xuất!");
-            alert.showAndWait();
-        }
+
 }
