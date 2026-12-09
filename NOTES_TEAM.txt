@@ -1,0 +1,43 @@
+CI/CD VÀ KIỂM THỬ - GHI CHÚ NHÓM
+================================
+Nhánh: ci/setup-cicd (tạo từ origin/dev)
+
+Đã làm:
+- Exception: exception.InvalidBidException, AuctionClosedException, AuthenticationException.
+- AuthService.loginOrThrow(): ném AuthenticationException khi sai thông tin.
+  (login() cũ giữ nguyên, LoginController chưa đổi.)
+- Test: ValidatorTest (13), PasswordHasherTest (4), AuthServiceTest (10).
+- pom.xml: Java 21 (maven.compiler.release), Surefire 3.5.2 (useModulePath=false),
+  Checkstyle 3.6.0 (failOnViolation=false).
+- checkstyle.xml ở Client/.
+- .github/workflows/ci.yml (ở gốc repo): chạy "mvn -B verify" trong Client/ khi push và PR.
+
+Hợp đồng cho Auction (Phát cần làm theo):
+- Constructor: Auction(String id, Item item, long startingPrice, LocalDateTime endTime, Clock clock)
+- placeBid(Bidder bidder, long amount):
+    * AuctionClosedException: phiên đã đóng, hoặc now(clock) > endTime.
+    * InvalidBidException: bidder == null, amount <= 0, amount <= currentPrice,
+      hoặc !bidder.canAfford(amount).
+    * Hợp lệ: cập nhật currentPrice và người giữ giá cao nhất.
+- getCurrentPrice(): giá cao nhất, hoặc startingPrice nếu chưa có bid.
+- isClosed(): true nếu đã close() hoặc quá endTime.
+- close(): đóng phiên thủ công.
+- Test mẫu: Client/drafts/AuctionBidTest.java.txt. Khi Auction xong, chuyển thành
+  Client/src/test/java/auction/AuctionBidTest.java và chạy lại CI.
+
+Checkstyle:
+- Code hiện tại còn lỗi: package "Items" (nên là "items"), field WarrantyMonths,
+  tham số SellerId, import Items.*, một số dòng dài hơn 120 ký tự.
+- Mỗi người sửa file mình phụ trách. Kiểm tra: cd Client && mvn checkstyle:check
+- Khi về 0 lỗi, đổi checkstyle.failOnViolation thành true trong pom.xml.
+
+Chạy thử:
+- Trong Client/: mvn -B verify
+- Chỉ test: mvn -B test
+
+Việc còn lại:
+- [ ] Phát: triển khai Auction theo hợp đồng.
+- [ ] Đổi LoginController sang loginOrThrow() (nếu nhóm đồng ý).
+- [ ] Sửa lỗi Checkstyle, rồi bật failOnViolation=true.
+- [ ] Bật branch protection cho main (yêu cầu CI xanh + review).
+- [ ] Thống nhất Java: .idea/misc.xml và pom.xml gốc đang dùng 25, Client dùng 21.

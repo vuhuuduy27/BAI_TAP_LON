@@ -1,0 +1,85 @@
+// Bản nháp. Chỉ chuyển sang Client/src/test/java/auction/AuctionBidTest.java
+// khi class Auction đã được merge và khớp hợp đồng trong NOTES_TEAM.txt.
+package auction;
+
+import entity.Bidder;
+import exception.AuctionClosedException;
+import exception.InvalidBidException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class AuctionBidTest {
+
+    private static final Instant NOW = Instant.parse("2026-01-01T10:00:00Z");
+
+    private Bidder bidder;
+    private Clock clock;
+
+    @BeforeEach
+    void setUp() {
+        bidder = new Bidder("bidder01", "hashed", "b@mail.com", 5000L, "Bidder One");
+        clock = Clock.fixed(NOW, ZoneId.of("UTC"));
+    }
+
+    private Auction openAuction(long startingPrice) {
+        LocalDateTime end = LocalDateTime.ofInstant(NOW, ZoneId.of("UTC")).plusHours(1);
+        return new Auction("A1", null, startingPrice, end, clock);
+    }
+
+    @Test
+    void bidHigherThanCurrentPriceIsAccepted() {
+        Auction auction = openAuction(1000L);
+        auction.placeBid(bidder, 1500L);
+        assertEquals(1500L, auction.getCurrentPrice());
+    }
+
+    @Test
+    void bidEqualToCurrentPriceIsRejected() {
+        Auction auction = openAuction(1000L);
+        assertThrows(InvalidBidException.class, () -> auction.placeBid(bidder, 1000L));
+    }
+
+    @Test
+    void bidLowerThanCurrentPriceIsRejected() {
+        Auction auction = openAuction(1000L);
+        assertThrows(InvalidBidException.class, () -> auction.placeBid(bidder, 900L));
+    }
+
+    @Test
+    void zeroOrNegativeBidIsRejected() {
+        Auction auction = openAuction(1000L);
+        assertThrows(InvalidBidException.class, () -> auction.placeBid(bidder, 0L));
+        assertThrows(InvalidBidException.class, () -> auction.placeBid(bidder, -10L));
+    }
+
+    @Test
+    void bidAboveBalanceIsRejected() {
+        Auction auction = openAuction(1000L);
+        assertThrows(InvalidBidException.class, () -> auction.placeBid(bidder, 6000L));
+    }
+
+    @Test
+    void bidAfterEndTimeIsRejected() {
+        Clock late = Clock.fixed(Instant.parse("2026-01-01T12:00:00Z"), ZoneId.of("UTC"));
+        Auction auction = new Auction("A2", null, 1000L,
+                LocalDateTime.ofInstant(NOW, ZoneId.of("UTC")).plusHours(1), late);
+        assertThrows(AuctionClosedException.class, () -> auction.placeBid(bidder, 1500L));
+    }
+
+    @Test
+    void bidOnManuallyClosedAuctionIsRejected() {
+        Auction auction = openAuction(1000L);
+        auction.close();
+        assertTrue(auction.isClosed());
+        assertThrows(AuctionClosedException.class, () -> auction.placeBid(bidder, 1500L));
+    }
+}
