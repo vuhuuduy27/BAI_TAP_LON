@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="client.MainController" >
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets topRightBottomLeft="10"/></padding>
+            <Label fx:id="account" style="-fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox fx:id="wallet" spacing="5" managed="${wallet.visible}">
+                <TextField fx:id="amount" promptText="Số tiền nạp"/>
+                <Button text="Nạp tiền" onAction="#topUp"/>
+            </HBox>
+            <Button text="Đăng xuất" onAction="#logout"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Phiên đấu giá"><fx:include fx:id="auctions" source="auctions.fxml"/></Tab>
+            <Tab fx:id="productsTab" text="Sản phẩm của tôi"><fx:include fx:id="products" source="products.fxml"/></Tab>
+            <Tab fx:id="adminTab" text="Quản trị"><fx:include fx:id="admin" source="admin.fxml"/></Tab>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="client.ProductController" spacing="10">
+    <padding><Insets topRightBottomLeft="10"/></padding>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="5">
+        <ComboBox fx:id="type"/>
+        <TextField fx:id="name" promptText="Tên"/>
+        <TextField fx:id="description" promptText="Mô tả" prefWidth="260"/>
+    </HBox>
+    <HBox spacing="5">
+        <TextField fx:id="maker" promptText="Hãng / Tác giả"/>
+        <TextField fx:id="number" promptText="Bảo hành (tháng) / Năm" prefWidth="180"/>
+        <TextField fx:id="mileage" promptText="Số km (chỉ Vehicle)"/>
+        <Button text="Thêm" onAction="#create"/>
+        <Button text="Sửa tên, mô tả" onAction="#update"/>
+        <Button text="Xóa" onAction="#delete"/>
+    </HBox>
+    <Separator/>
+    <Label text="Mở phiên đấu giá cho sản phẩm đang chọn"/>
+    <HBox spacing="5">
+        <TextField fx:id="price" promptText="Giá khởi điểm"/>
+        <TextField fx:id="deposit" promptText="Tiền cọc"/>
+        <TextField fx:id="delay" promptText="Bắt đầu sau (phút)"/>
+        <TextField fx:id="duration" promptText="Kéo dài (phút)"/>
+        <Button text="Mở phiên" onAction="#openAuction"/>
+    </HBox>
+</VBox>

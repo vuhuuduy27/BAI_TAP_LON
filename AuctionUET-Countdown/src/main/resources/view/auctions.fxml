@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane xmlns:fx="http://javafx.com/fxml" fx:controller="client.AuctionListController" dividerPositions="0.45">
+    <TableView fx:id="table"/>
+    <fx:include fx:id="room" source="room.fxml"/>
+</SplitPane>

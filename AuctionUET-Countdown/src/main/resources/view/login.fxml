@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="client.LoginController" spacing="10" alignment="CENTER">
+    <padding><Insets topRightBottomLeft="10"/></padding>
+    <Label text="AuctionUET" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    <TextField fx:id="username" promptText="Tên đăng nhập"/>
+    <PasswordField fx:id="password" promptText="Mật khẩu" onAction="#login"/>
+    <Button text="Đăng nhập" onAction="#login"/>
+    <Separator/>
+    <Label text="Tạo tài khoản mới (điền thêm)"/>
+    <TextField fx:id="email" promptText="Email"/>
+    <TextField fx:id="fullName" promptText="Họ và tên"/>
+    <ComboBox fx:id="role"/>
+    <Button text="Đăng ký" onAction="#register"/>
+</VBox>
