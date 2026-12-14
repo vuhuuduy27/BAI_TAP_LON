@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="client.ProductController"
+      spacing="12"
+      style="-fx-background-color: #f4f7fb; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <!-- Thẻ 1: Bảng danh sách sản phẩm -->
+    <VBox spacing="8" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe4f0; -fx-border-radius: 12; -fx-border-width: 1; -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.08), 14, 0, 0, 3);">
+        <padding>
+            <Insets top="14" right="14" bottom="14" left="14"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Sản phẩm của tôi"
+                   style="-fx-text-fill: #003366; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="KHO HÀNG SELLER"
+                   style="-fx-background-color: #e8f0fe; -fx-text-fill: #004a99; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 20;"/>
+        </HBox>
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #ffffff; -fx-border-color: #dbe4f0; -fx-border-radius: 8; -fx-background-radius: 8;">
+        </TableView>
+    </VBox>
+
+    <!-- Thẻ 2: Thêm / Sửa / Xóa sản phẩm -->
+    <VBox spacing="10"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe4f0; -fx-border-radius: 12; -fx-border-width: 1; -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.08), 14, 0, 0, 3);">
+        <padding>
+            <Insets top="14" right="14" bottom="14" left="14"/>
+        </padding>
+
+        <Label text="Thông tin sản phẩm"
+               style="-fx-text-fill: #003366; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <ComboBox fx:id="type" prefWidth="155"
+                      style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3 8; -fx-font-size: 13px;"/>
+            <TextField fx:id="name" promptText="Tên sản phẩm" prefWidth="200"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="description" promptText="Mô tả chi tiết" HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+        </HBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="maker" promptText="Hãng / Tác giả" prefWidth="170"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="number" promptText="Bảo hành (tháng) / Năm" prefWidth="185"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="mileage" promptText="Số km (chỉ Vehicle)" prefWidth="165"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Thêm" onAction="#create"
+                    style="-fx-background-color: #004a99; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            <Button text="Sửa tên, mô tả" onAction="#update"
+                    style="-fx-background-color: #e8f0fe; -fx-text-fill: #004a99; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 14; -fx-cursor: hand;"/>
+            <Button text="Xóa" onAction="#delete"
+                    style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 14; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Thẻ 3: Mở phiên đấu giá -->
+    <VBox spacing="10"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe4f0; -fx-border-radius: 12; -fx-border-width: 1; -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.08), 14, 0, 0, 3);">
+        <padding>
+            <Insets top="14" right="14" bottom="14" left="14"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Mở phiên đấu giá cho sản phẩm đang chọn"
+                   style="-fx-text-fill: #003366; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Label text="(Chọn 1 dòng ở bảng trên trước khi mở phiên)"
+                   style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+        </HBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="price" promptText="Giá khởi điểm" HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="deposit" promptText="Tiền cọc" HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="delay" promptText="Bắt đầu sau (phút)" HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <TextField fx:id="duration" promptText="Kéo dài (phút)" HBox.hgrow="ALWAYS"
+                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+            <Button text="Mở phiên" onAction="#openAuction"
+                    style="-fx-background-color: #0f766e; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 18; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

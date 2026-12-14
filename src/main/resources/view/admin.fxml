@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="client.AdminController"
+      spacing="12"
+      style="-fx-background-color: #f4f7fb; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe4f0; -fx-border-radius: 12; -fx-border-width: 1; -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.08), 14, 0, 0, 3);">
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Quản lý tài khoản hệ thống"
+                   style="-fx-text-fill: #003366; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="QUẢN TRỊ VIÊN"
+                   style="-fx-background-color: #e8f0fe; -fx-text-fill: #004a99; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 20;"/>
+        </HBox>
+
+        <Label text="Chọn một tài khoản bên dưới để thay đổi trạng thái hoạt động"
+               style="-fx-text-fill: #64748b; -fx-font-size: 12.5px;"/>
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #ffffff; -fx-border-color: #dbe4f0; -fx-border-radius: 8; -fx-background-radius: 8;">
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT">
+            <Button text="Khóa / Mở khóa" onAction="#toggle"
+                    style="-fx-background-color: #004a99; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 18; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>
