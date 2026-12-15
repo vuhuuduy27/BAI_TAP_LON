@@ -15,6 +15,9 @@
     <HBox alignment="CENTER_LEFT" spacing="8">
         <Label text="CHI TIẾT PHÒNG ĐẤU GIÁ"
                style="-fx-background-color: #e8f0fe; -fx-text-fill: #004a99; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 20;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countdown" text="Còn lại: --:--"
+               style="-fx-background-color: #fef3c7; -fx-text-fill: #b45309; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 20;"/>
     </HBox>
 
     <Label fx:id="title" wrapText="true"

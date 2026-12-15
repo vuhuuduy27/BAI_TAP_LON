@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /** Ứng dụng JavaFX. Tham số tùy chọn: địa chỉ server, cổng. */
@@ -18,8 +19,14 @@ public class ClientApp extends Application {
 
   @Override
   public void start(Stage primaryStage) {
+
     stage = primaryStage;
     stage.setTitle("AuctionUET");
+    var iconStream = getClass().getResourceAsStream("/images/UET.png");
+    if (iconStream != null) {
+      stage.getIcons().add(new Image(iconStream));
+    }
+
     List<String> args = getParameters().getRaw();
     String host = args.isEmpty() ? "localhost" : args.get(0);
     int port = args.size() > 1 ? Integer.parseInt(args.get(1)) : common.Protocol.PORT;

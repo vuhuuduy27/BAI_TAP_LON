@@ -35,8 +35,11 @@ public class AuctionRoomController {
 
   @FXML private TableView<BidDto> history;
 
+  @FXML private Label countdown;
+
   private ClientModel model;
   private AuctionDto auction;
+  private AuctionCountdown countDown;
 
   void init(ClientModel model, ObservableValue<AuctionDto> selected) {
 
@@ -56,6 +59,8 @@ public class AuctionRoomController {
 
     selected.addListener((o, old, now) -> show(now));
     show(null);
+
+    countDown = new AuctionCountdown(countdown, () -> model.refresh());
   }
 
   private void show(AuctionDto a) {
@@ -96,6 +101,7 @@ public class AuctionRoomController {
     pay.setDisable(!a.status().equals("FINISHED") || !winner);
     cancel.setDisable(!open && !a.status().equals("FINISHED"));
     history.getItems().setAll(a.bids().reversed());
+    countDown.start(a);
   }
 
   private void act(String action) {
@@ -128,13 +134,15 @@ public class AuctionRoomController {
   private void bid() {
     if (auction != null) {
       model.send("bid", Map.of("auctionId", auction.id(), "amount", amount.getText()));
-      // Đặt ngay sau dòng gọi model đặt giá thành công và amount.clear();
+      // Hiển thị thông báo
       Alert alert = new Alert(Alert.AlertType.INFORMATION);
       alert.setTitle("Thông báo");
       alert.setHeaderText(null);
-      alert.setContentText("Đặt giá thành công: " + amount);
+      alert.setContentText("Đặt giá thành công");
       alert.showAndWait();
       amount.clear();
     }
   }
+
+
 }

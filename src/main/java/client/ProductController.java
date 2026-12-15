@@ -4,6 +4,7 @@ import common.Protocol.ItemDto;
 import java.util.HashMap;
 import java.util.Map;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -87,6 +88,7 @@ public class ProductController {
             delay.getText(),
             "durationMinutes",
             duration.getText()));
+
   }
 
   private void withSelected(String action, Map<String, String> params) {

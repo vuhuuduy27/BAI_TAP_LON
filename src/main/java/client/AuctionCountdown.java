@@ -11,11 +11,13 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 /** Bộ đếm ngược thời gian độc lập cho từng phiên đấu giá. */
 public class AuctionCountdown {
+
     private final Label displayLabel;
     private final Runnable onFinish;
     private Timeline timeline;

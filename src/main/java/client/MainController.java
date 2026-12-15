@@ -61,11 +61,6 @@ public class MainController {
     account.setText(user.fullName() + " [" + user.role() + "]" + money);
   }
 
-//  @FXML
-//  private void topUp() {
-//    model.send("topUp", java.util.Map.of("amount", amount.getText()));
-//    amount.clear();
-//  }
 @FXML
 private void topUp() {
   String raw = amount.getText().trim();
