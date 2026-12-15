@@ -1,0 +1,178 @@
+.auth-root {
+    -fx-background-color: linear-gradient(to bottom right, #e6eef8, #f4f7fb);
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.auth-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 14;
+    -fx-border-color: #dbe4f0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.12), 22, 0, 0, 6);
+}
+
+.brand-badge {
+    -fx-background-color: #e8f0fe;
+    -fx-text-fill: #004a99;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 4 12;
+    -fx-background-radius: 20;
+}
+
+.brand-title {
+    -fx-text-fill: #003366;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.field-label {
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #0f172a;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #0056b3;
+    -fx-border-width: 1.5;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 0 4;
+    -fx-text-fill: #0f172a;
+}
+
+.btn-primary {
+    -fx-background-color: #004a99;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #003366;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #002244;
+}
+
+.lbl-error {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.footer-text {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+.link-action {
+    -fx-text-fill: #0056b3;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0 2;
+    -fx-cursor: hand;
+}
+
+.link-action:hover {
+    -fx-text-fill: #003366;
+    -fx-underline: true;
+}
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dbe4f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+.table-view .column-header-background {
+    -fx-background-color: #e8f0fe;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+    -fx-border-color: transparent #d0dff5 #cbd5e1 transparent;
+}
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #cbd5e1 transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #003366;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.table-view .table-row-cell {
+    -fx-cell-size: 36px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+.table-view .table-row-cell:empty {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+.table-view .table-row-cell:empty .table-cell {
+    -fx-border-width: 0px;
+}
+.table-view .table-row-cell:hover {
+    -fx-background-color: #eff6ff;
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+}
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #003366;
+    -fx-font-weight: bold;
+}
+.table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 10 0 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e293b;
+}
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #e2e8f0;
+}
+.tab-pane .tab {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 16 6 16;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #003366;
+}

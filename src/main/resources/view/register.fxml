@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="650.0" prefWidth="500.0" styleClass="auth-root" stylesheets="@../css/Style.css"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="client.RegisterController">
+    <padding>
+        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+    </padding>
+
+    <VBox alignment="CENTER" maxWidth="400.0" spacing="10.0" styleClass="auth-card">
+        <padding>
+            <Insets bottom="24.0" left="30.0" right="30.0" top="24.0" />
+        </padding>
+
+        <Label styleClass="brand-title" text="Tạo tài khoản mới" />
+        <Label styleClass="brand-subtitle" text="Tham gia sàn đấu giá trực tuyến AuctionUET" />
+
+        <VBox spacing="4.0">
+            <VBox.margin>
+                <Insets top="4.0" />
+            </VBox.margin>
+            <Label styleClass="field-label" text="Họ và tên" />
+            <TextField fx:id="fullName" promptText="Ví dụ: Trần Đức Phát" />
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label styleClass="field-label" text="Tên đăng nhập" />
+            <TextField fx:id="username" promptText="Nhập tên đăng nhập" />
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label styleClass="field-label" text="Email" />
+            <TextField fx:id="email" promptText="example@vnu.edu.vn" />
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label styleClass="field-label" text="Vai trò tài khoản" />
+            <ComboBox fx:id="role" maxWidth="Infinity" />
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label styleClass="field-label" text="Mật khẩu" />
+            <PasswordField fx:id="password" promptText="Nhập mật khẩu" />
+        </VBox>
+
+        <VBox spacing="4.0">
+            <Label styleClass="field-label" text="Xác nhận mật khẩu" />
+            <PasswordField fx:id="confirmPassword" promptText="Nhập lại mật khẩu" />
+        </VBox>
+
+        <Label fx:id="lblError" managed="false" styleClass="lbl-error" visible="false" wrapText="true" />
+
+        <Button defaultButton="true" maxWidth="Infinity" onAction="#register" styleClass="btn-primary" text="Đăng ký tài khoản">
+            <VBox.margin>
+                <Insets top="4.0" />
+            </VBox.margin>
+        </Button>
+
+        <HBox alignment="CENTER" spacing="4.0">
+            <Label styleClass="footer-text" text="Đã có tài khoản?" />
+            <Hyperlink onAction="#backToLogin" styleClass="link-action" text="Đăng nhập" />
+        </HBox>
+    </VBox>
+</StackPane>

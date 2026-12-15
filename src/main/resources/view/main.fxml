@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="client.MainController"
+            stylesheets="@../css/Style.css"
+            style="-fx-background-color: #f4f7fb; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT"
+              style="-fx-background-color: linear-gradient(to right, #002b5c, #004a99); -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);">
+            <padding>
+                <Insets top="12" right="18" bottom="12" left="18"/>
+            </padding>
+
+            <Label text="AUCTION UET"
+                   style="-fx-background-color: rgba(255, 255, 255, 0.16); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 11.5px; -fx-padding: 5 10; -fx-background-radius: 6;"/>
+
+            <Label fx:id="account"
+                   style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13.5px;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox fx:id="wallet" spacing="8" alignment="CENTER_LEFT" managed="${wallet.visible}">
+                <TextField fx:id="amount" promptText="Số tiền nạp" prefWidth="140"
+                           style="-fx-background-color: #ffffff; -fx-border-color: #93c5fd; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 6 10; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;"/>
+                <Button text="Nạp tiền" onAction="#topUp"
+                        style="-fx-background-color: #e0f2fe; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>
+            </HBox>
+
+            <Button text="Đăng xuất" onAction="#logout"
+                    style="-fx-background-color: rgba(255, 255, 255, 0.14); -fx-text-fill: #ffffff; -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 7; -fx-background-radius: 7; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 6 14; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #f4f7fb;">
+            <Tab text="Phiên đấu giá">
+                <fx:include fx:id="auctions" source="auctions.fxml"/>
+            </Tab>
+            <Tab fx:id="productsTab" text="Sản phẩm của tôi">
+                <fx:include fx:id="products" source="products.fxml"/>
+            </Tab>
+            <Tab fx:id="adminTab" text="Quản trị">
+                <fx:include fx:id="admin" source="admin.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
