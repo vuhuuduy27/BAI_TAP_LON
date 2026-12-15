@@ -50,7 +50,7 @@
     <Label text="Lịch sử đặt giá"
            style="-fx-text-fill: #003366; -fx-font-size: 14.5px; -fx-font-weight: bold;"/>
 
-    <TableView fx:id="history" VBox.vgrow="ALWAYS"
+    <TableView fx:id="history" VBox.vgrow="ALWAYS" minHeight="180"
                style="-fx-background-color: #ffffff; -fx-border-color: #dbe4f0; -fx-border-radius: 8; -fx-background-radius: 8;">
     </TableView>
 </VBox>
