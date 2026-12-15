@@ -16,6 +16,7 @@ public class AuctionListController {
     Views.column(table, "Trạng thái", 90, AuctionDto::status);
     Views.column(table, "Kết thúc", 110, AuctionDto::end);
 
+    // căn lại các cột
     double[] ratios = {0.34, 0.22, 0.20, 0.24};
     for (int i = 0; i < ratios.length; i++) {
       table.getColumns().get(i).prefWidthProperty().bind(
