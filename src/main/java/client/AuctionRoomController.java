@@ -7,30 +7,39 @@ import java.util.Map;
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.FlowPane;
 
 /** Chi tiết sản phẩm và màn hình đấu giá trực tiếp. */
 public class AuctionRoomController {
+
   @FXML private Label title;
+
   @FXML private Label details;
+
   @FXML private Label price;
+
   @FXML private FlowPane bidderActions;
+
   @FXML private TextField amount;
+
   @FXML private Button join;
+
   @FXML private Button leave;
+
   @FXML private Button bid;
+
   @FXML private Button pay;
+
   @FXML private Button cancel;
+
   @FXML private TableView<BidDto> history;
 
   private ClientModel model;
   private AuctionDto auction;
 
   void init(ClientModel model, ObservableValue<AuctionDto> selected) {
+
     this.model = model;
     Views.column(history, "Thời gian", 130, BidDto::time);
     Views.column(history, "Người đặt", 130, BidDto::bidder);
@@ -41,6 +50,10 @@ public class AuctionRoomController {
       history.getColumns().get(i).prefWidthProperty().bind(
               Bindings.max(0, history.widthProperty().subtract(2)).multiply(ratios[i]));
     }
+
+    bidderActions.managedProperty().bind(bidderActions.visibleProperty());
+    cancel.managedProperty().bind(cancel.visibleProperty());
+
     selected.addListener((o, old, now) -> show(now));
     show(null);
   }
@@ -115,6 +128,12 @@ public class AuctionRoomController {
   private void bid() {
     if (auction != null) {
       model.send("bid", Map.of("auctionId", auction.id(), "amount", amount.getText()));
+      // Đặt ngay sau dòng gọi model đặt giá thành công và amount.clear();
+      Alert alert = new Alert(Alert.AlertType.INFORMATION);
+      alert.setTitle("Thông báo");
+      alert.setHeaderText(null);
+      alert.setContentText("Đặt giá thành công: " + amount);
+      alert.showAndWait();
       amount.clear();
     }
   }
