@@ -15,15 +15,46 @@ import java.util.Map;
 
 /** Màn hình chính: thanh tài khoản và các tab theo vai trò. */
 public class MainController {
-  @FXML private Label account;
-  @FXML private HBox wallet;
-  @FXML private TextField amount;
-  @FXML private TabPane tabs;
-  @FXML private Tab productsTab;
-  @FXML private Tab adminTab;
-  @FXML private AuctionListController auctionsController;
-  @FXML private ProductController productsController;
-  @FXML private AdminController adminController;
+
+  @FXML
+  private Label account;
+
+  @FXML private Label roleBadge;
+  @FXML private HBox balanceBox;
+  @FXML private Label balanceCaption;
+  @FXML private Label balanceLabel;
+  @FXML private HBox availableBox;
+  @FXML private Label availableLabel;
+
+  @FXML
+  private HBox wallet;
+
+  @FXML
+  private TextField amount;
+
+  @FXML
+  private TabPane tabs;
+
+  @FXML
+  private Tab productsTab;
+
+  @FXML
+  private Tab adminTab;
+
+  @FXML
+  private AuctionListController auctionsController;
+
+  @FXML
+  private ProductController productsController;
+
+  @FXML
+  private AdminController adminController;
+
+  @FXML
+  private Button topUpButton;
+
+  @FXML
+  private Button withdrawButton;
 
   private ClientApp app;
   private ClientModel model;
@@ -32,7 +63,10 @@ public class MainController {
     this.app = app;
     this.model = model;
     String role = model.user.get().role();
-    wallet.setVisible(role.equals("BIDDER"));
+    wallet.setVisible(role.equals("BIDDER") || role.equals("SELLER"));
+    topUpButton.setVisible(role.equals("BIDDER"));
+    withdrawButton.setVisible(role.equals("SELLER"));
+
     if (!role.equals("SELLER")) {
       tabs.getTabs().remove(productsTab);
     }
@@ -51,16 +85,28 @@ public class MainController {
     if (user == null) {
       return;
     }
-    String money =
-        switch (user.role()) {
-          case "BIDDER" ->
-              " | Số dư: " + user.balance() + " (khả dụng " + user.availableBalance() + ")";
-          case "SELLER" -> " | Doanh thu: " + user.balance();
-          default -> "";
-        };
-    account.setText(user.fullName() + " [" + user.role() + "]" + money);
+    String role = user.role();
+    boolean bidder = role.equals("BIDDER");
+    boolean seller = role.equals("SELLER");
+
+    account.setText(user.fullName());
+    roleBadge.setText(role);
+    balanceBox.setVisible(bidder || seller);
+    availableBox.setVisible(bidder);
+    balanceCaption.setText(seller ? "Doanh thu:" : "Số dư:");
+    balanceLabel.setText(String.valueOf(user.balance()));
+    availableLabel.setText(String.valueOf(user.availableBalance()));
+//    String money =
+//        switch (user.role()) {
+//          case "BIDDER" ->
+//              " | Số dư: " + user.balance() + " (khả dụng " + user.availableBalance() + ")";
+//          case "SELLER" -> " | Doanh thu: " + user.balance();
+//          default -> "";
+//        };
+//    account.setText(user.fullName() + " [" + user.role() + "]" + money);
   }
 
+  // Nạp tiền
 @FXML
 private void topUp() {
   String raw = amount.getText().trim();
@@ -70,14 +116,45 @@ private void topUp() {
       showAlert(Alert.AlertType.ERROR, "Số tiền nạp phải lớn hơn 0.");
       return;
     }
-    model.send("topUp", java.util.Map.of("amount", raw));
-    amount.clear();
-    showAlert(Alert.AlertType.INFORMATION, "Nạp thành công " + val + " vào tài khoản!");
+    model.request(
+            "topUp",
+            Map.of("amount", raw),
+            data -> {
+              amount.clear();
+              showAlert(Alert.AlertType.INFORMATION, "Nạp thành công !");
+            });
   } catch (NumberFormatException e) {
     showAlert(Alert.AlertType.ERROR, "Số tiền nhập không hợp lệ.");
   }
 }
 
+  // Rút tiền
+  @FXML
+  private void withdraw(){
+    String raw = amount.getText().trim();
+    try {
+      long val = Long.parseLong(raw);
+      if (val <= 0) {
+        showAlert(Alert.AlertType.ERROR, "Số tiền rút phải lớn hơn 0.");
+        return;
+      }
+      UserDto me = model.user.get();
+      if( me != null && val > me.availableBalance()){
+        showAlert(Alert.AlertType.ERROR, "Số tiền rút vượt quá số dư");
+        return;
+      }
+      // Thông báo thành công chỉ hiện khi server trả lời OK
+      model.request(
+              "withdraw",
+              java.util.Map.of("amount", raw),
+              data -> {
+                amount.clear();
+                showAlert(Alert.AlertType.INFORMATION, "Rút thành công !");
+              });
+    } catch (NumberFormatException e) {
+      showAlert(Alert.AlertType.ERROR, "Số tiền nhập không hợp lệ.");
+    }
+  }
   @FXML
   private void logout() {
     app.logout();

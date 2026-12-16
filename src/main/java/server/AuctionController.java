@@ -226,6 +226,14 @@ public class AuctionController {
         (s, p) ->
             require(as(s, Bidder.class).deposit(number(p, "amount")), "Số tiền nạp không hợp lệ"));
     commands.put(
+            "withdraw",
+            (s, p) -> {
+                    Seller seller = as(s, Seller.class);
+                    long amount = number(p, "amount");
+                    return require(
+                            seller.withdraw(amount), "Không rút được: Số tiền phải > 0 và không vượt quá số dư.");
+            });
+    commands.put(
         "join",
         (s, p) ->
             require(
@@ -348,10 +356,10 @@ public class AuctionController {
     return "Phương tiện, hãng "
         + v.getBrand()
         + ", đời "
-        + v.getModelYear()
-        + ", đã đi "
-        + v.getMileage()
-        + " km";
+        + v.getModelYear();
+//        + ", đã đi ";
+//        + v.getMileage()
+//        + " km";
   }
 
   private static String name(String userId) {

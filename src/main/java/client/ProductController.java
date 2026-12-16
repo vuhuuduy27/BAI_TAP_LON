@@ -1,8 +1,11 @@
 package client;
 
+import com.google.gson.JsonElement;
 import common.Protocol.ItemDto;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
@@ -50,29 +53,31 @@ public class ProductController {
     model.send(
         "createItem",
         Map.of(
-            "type",
+            "Loại sản phẩm",
             type.getValue(),
-            "name",
+            "Tên sản phẩm",
             name.getText(),
-            "description",
+            "Mô tả",
             description.getText(),
-            "maker",
+            "Hãng/Tác giả",
             maker.getText(),
-            "number",
-            number.getText(),
-            "mileage",
-            mileage.getText()));
+            "Bảo hành",
+            number.getText()));
+//            "mileage",
+//            mileage.getText()));
   }
 
   @FXML
   private void update() {
     withSelected(
-        "updateItem", Map.of("name", name.getText(), "description", description.getText()));
+        "updateItem", Map.of("Tên sản phẩm", name.getText(), "Mô tả", description.getText()),
+            data -> showInfo("Sửa sản phẩm thành công"));
   }
 
   @FXML
   private void delete() {
-    withSelected("deleteItem", Map.of());
+    withSelected("deleteItem", Map.of(),
+            data -> showInfo("Xóa thành công"));
   }
 
   @FXML
@@ -80,18 +85,19 @@ public class ProductController {
     withSelected(
         "createAuction",
         Map.of(
-            "price",
+            "Giá khởi điểm",
             price.getText(),
-            "deposit",
+            "Tiền cọc",
             deposit.getText(),
-            "delayMinutes",
+            "Thời gian chờ đến phiên",
             delay.getText(),
-            "durationMinutes",
-            duration.getText()));
+            "Kéo dài trong bao nhiêu phút",
+            duration.getText()),
+            data -> showInfo("Mở phiên đấu giá thành công"));
 
   }
 
-  private void withSelected(String action, Map<String, String> params) {
+  private void withSelected(String action, Map<String, String> params, Consumer<JsonElement> onSuccess) {
     ItemDto item = table.getSelectionModel().getSelectedItem();
     if (item == null) {
       ClientModel.showError("Hãy chọn một sản phẩm trong bảng");
@@ -99,6 +105,18 @@ public class ProductController {
     }
     Map<String, String> all = new HashMap<>(params);
     all.put("itemId", item.id());
-    model.send(action, all);
+    model.request(action, all, onSuccess);
+  }
+
+  private void withSelected(String action, Map<String, String> params) {
+    withSelected(action, params, data -> {});
+  }
+
+  private void showInfo(String message) {
+    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+    alert.setTitle("Thông báo");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
   }
 }

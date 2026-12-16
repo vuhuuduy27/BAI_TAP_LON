@@ -15,9 +15,10 @@ public class AuctionListController {
     Views.column(table, "Giá hiện tại", 100, AuctionDto::currentPrice);
     Views.column(table, "Trạng thái", 90, AuctionDto::status);
     Views.column(table, "Kết thúc", 110, AuctionDto::end);
+    Views.column(table, "Tham gia", 80, a -> a.joined() ? "Có" : "Không");
 
     // căn lại các cột
-    double[] ratios = {0.34, 0.22, 0.20, 0.24};
+    double[] ratios = {0.24, 0.16, 0.20, 0.24, 0.16};
     for (int i = 0; i < ratios.length; i++) {
       table.getColumns().get(i).prefWidthProperty().bind(
               Bindings.max(0, table.widthProperty().subtract(2)).multiply(ratios[i]));

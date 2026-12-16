@@ -56,8 +56,8 @@
                        style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
             <TextField fx:id="number" promptText="Bảo hành (tháng) / Năm" prefWidth="185"
                        style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
-            <TextField fx:id="mileage" promptText="Số km (chỉ Vehicle)" prefWidth="165"
-                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+<!--            <TextField fx:id="mileage" promptText="Số km (chỉ Vehicle)" prefWidth="165"-->
+<!--                       style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 11; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>-->
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Thêm" onAction="#create"
                     style="-fx-background-color: #004a99; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
@@ -78,7 +78,7 @@
         <HBox alignment="CENTER_LEFT" spacing="8">
             <Label text="Mở phiên đấu giá cho sản phẩm đang chọn"
                    style="-fx-text-fill: #003366; -fx-font-size: 15px; -fx-font-weight: bold;"/>
-            <Label text="(Chọn 1 dòng ở bảng trên trước khi mở phiên)"
+            <Label text=""
                    style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
         </HBox>
 

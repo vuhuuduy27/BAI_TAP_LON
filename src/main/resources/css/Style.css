@@ -127,7 +127,6 @@
     -fx-font-size: 13px;
 }
 .table-view .table-row-cell {
-    -fx-cell-size: 36px;
     -fx-background-color: #ffffff;
     -fx-border-color: transparent transparent #f1f5f9 transparent;
 }
@@ -147,12 +146,15 @@
 .table-view .table-row-cell:selected {
     -fx-background-color: #dbeafe;
 }
+.table-view .table-row-cell .cell-text {
+    -fx-text-fill: #1e293b;
+}
 .table-view .table-row-cell:selected .table-cell {
     -fx-text-fill: #003366;
     -fx-font-weight: bold;
 }
 .table-cell {
-    -fx-alignment: CENTER-LEFT;
+    -fx-alignment: CENTER_LEFT;
     -fx-padding: 0 10 0 10;
     -fx-font-size: 13px;
     -fx-text-fill: #1e293b;
@@ -175,4 +177,77 @@
 }
 .tab-pane .tab:selected .tab-label {
     -fx-text-fill: #003366;
+}
+/* ---------- Thanh trên cùng ---------- */
+.topbar {
+    -fx-background-color: linear-gradient(to right, #002b5c, #004a99);
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);
+}
+.brand-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 6 12;
+    -fx-background-radius: 8;
+}
+.info-pill {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+}
+.info-name {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.role-badge {
+    -fx-background-color: #38bdf8;
+    -fx-text-fill: #0c1e33;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 7;
+    -fx-background-radius: 6;
+}
+.info-caption {
+    -fx-text-fill: #bfdbfe;
+    -fx-font-size: 12px;
+}
+.info-value {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.topbar-input {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 6 10;
+    -fx-pref-height: 36px;
+}
+.btn-topup {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #003366;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+.btn-withdraw {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+.btn-logout {
+    -fx-background-color: #b91c1c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
 }

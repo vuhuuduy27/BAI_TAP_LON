@@ -9,31 +9,70 @@
             stylesheets="@../css/Style.css"
             style="-fx-background-color: #f4f7fb; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
     <top>
-        <HBox spacing="12" alignment="CENTER_LEFT"
-              style="-fx-background-color: linear-gradient(to right, #002b5c, #004a99); -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);">
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="topbar">
             <padding>
-                <Insets top="12" right="18" bottom="12" left="18"/>
+                <Insets top="10" right="16" bottom="10" left="16"/>
             </padding>
 
-            <Label text="AUCTION UET"
-                   style="-fx-background-color: rgba(255, 255, 255, 0.16); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 11.5px; -fx-padding: 5 10; -fx-background-radius: 6;"/>
+            <Label text="AUCTION UET" styleClass="brand-pill"/>
 
-            <Label fx:id="account"
-                   style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13.5px;"/>
+            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="info-pill">
+                <Label fx:id="account" styleClass="info-name"/>
+                <Label fx:id="roleBadge" styleClass="role-badge"/>
+            </HBox>
+
+            <HBox fx:id="balanceBox" spacing="6" alignment="CENTER_LEFT" styleClass="info-pill">
+                <Label fx:id="balanceCaption" styleClass="info-caption"/>
+                <Label fx:id="balanceLabel" styleClass="info-value"/>
+            </HBox>
+
+            <HBox fx:id="availableBox" spacing="6" alignment="CENTER_LEFT" styleClass="info-pill">
+                <Label text="Khả dụng:" styleClass="info-caption"/>
+                <Label fx:id="availableLabel" styleClass="info-value"/>
+            </HBox>
 
             <Region HBox.hgrow="ALWAYS"/>
 
             <HBox fx:id="wallet" spacing="8" alignment="CENTER_LEFT" managed="${wallet.visible}">
-                <TextField fx:id="amount" promptText="Số tiền nạp" prefWidth="140"
-                           style="-fx-background-color: #ffffff; -fx-border-color: #93c5fd; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 6 10; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;"/>
-                <Button text="Nạp tiền" onAction="#topUp"
-                        style="-fx-background-color: #e0f2fe; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>
+                <TextField fx:id="amount" promptText="Số tiền" prefWidth="150" styleClass="topbar-input"/>
+                <Button fx:id="topUpButton" text="Nạp tiền" onAction="#topUp"
+                        managed="${topUpButton.visible}" styleClass="btn-topup"/>
+                <Button fx:id="withdrawButton" text="Rút tiền" onAction="#withdraw"
+                        managed="${withdrawButton.visible}" styleClass="btn-withdraw"/>
             </HBox>
 
-            <Button text="Đăng xuất" onAction="#logout"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.14); -fx-text-fill: #ffffff; -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 7; -fx-background-radius: 7; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 6 14; -fx-cursor: hand;"/>
+            <Button text="Đăng xuất" onAction="#logout" styleClass="btn-logout"/>
         </HBox>
     </top>
+
+    <!--    <top>-->
+<!--        <HBox spacing="12" alignment="CENTER_LEFT"-->
+<!--              style="-fx-background-color: linear-gradient(to right, #002b5c, #004a99); -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);">-->
+<!--            <padding>-->
+<!--                <Insets top="12" right="18" bottom="12" left="18"/>-->
+<!--            </padding>-->
+
+<!--            <Label text="AUCTION UET"-->
+<!--                   style="-fx-background-color: rgba(255, 255, 255, 0.16); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 11.5px; -fx-padding: 5 10; -fx-background-radius: 6;"/>-->
+
+<!--            <Label fx:id="account"-->
+<!--                   style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13.5px;"/>-->
+
+<!--            <Region HBox.hgrow="ALWAYS"/>-->
+
+<!--            <HBox fx:id="wallet" spacing="8" alignment="CENTER_LEFT" managed="${wallet.visible}">-->
+<!--                <TextField fx:id="amount" promptText="Số tiền" prefWidth="140"-->
+<!--                           style="-fx-background-color: #ffffff; -fx-border-color: #93c5fd; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 6 10; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;"/>-->
+<!--                <Button fx:id="topUpButton" text="Nạp tiền" onAction="#topUp" managed="${topUpButton.visible}"-->
+<!--                        style="-fx-background-color: #e0f2fe; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
+<!--                <Button fx:id="withdrawButton" text="Rút tiền" onAction="#withdraw" managed="${withdrawButton.visible}"-->
+<!--                        style="-fx-background-color: #d1fae5; -fx-text-fill: #065f46; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
+<!--            </HBox>-->
+
+<!--            <Button text="Đăng xuất" onAction="#logout"-->
+<!--                    style="-fx-background-color: rgba(255, 255, 255, 0.14); -fx-text-fill: #ffffff; -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 7; -fx-background-radius: 7; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
+<!--        </HBox>-->
+<!--    </top>-->
 
     <center>
         <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"
