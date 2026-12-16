@@ -3,7 +3,6 @@ package client;
 import common.Protocol.AuctionDto;
 import common.Protocol.BidDto;
 import java.util.Map;
-
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
@@ -33,6 +32,8 @@ public class AuctionRoomController {
 
   @FXML private Button cancel;
 
+  @FXML private Button chartBtn;
+
   @FXML private TableView<BidDto> history;
 
   @FXML private Label countdown;
@@ -40,27 +41,33 @@ public class AuctionRoomController {
   private ClientModel model;
   private AuctionDto auction;
   private AuctionCountdown countDown;
+  private final PriceHistoryChart historyChart = new PriceHistoryChart();
 
   void init(ClientModel model, ObservableValue<AuctionDto> selected) {
-
     this.model = model;
+    this.countDown = new AuctionCountdown(countdown, () -> model.refresh());
+
     Views.column(history, "Thời gian", 130, BidDto::time);
     Views.column(history, "Người đặt", 130, BidDto::bidder);
     Views.column(history, "Giá", 110, BidDto::amount);
 
     double[] ratios = {0.36, 0.34, 0.30};
     for (int i = 0; i < ratios.length; i++) {
-      history.getColumns().get(i).prefWidthProperty().bind(
-              Bindings.max(0, history.widthProperty().subtract(2)).multiply(ratios[i]));
+      history
+              .getColumns()
+              .get(i)
+              .prefWidthProperty()
+              .bind(Bindings.max(0, history.widthProperty().subtract(2)).multiply(ratios[i]));
     }
 
     bidderActions.managedProperty().bind(bidderActions.visibleProperty());
     cancel.managedProperty().bind(cancel.visibleProperty());
+    if (chartBtn != null) {
+      chartBtn.managedProperty().bind(chartBtn.visibleProperty());
+    }
 
     selected.addListener((o, old, now) -> show(now));
     show(null);
-
-    countDown = new AuctionCountdown(countdown, () -> model.refresh());
   }
 
   private void show(AuctionDto a) {
@@ -69,7 +76,14 @@ public class AuctionRoomController {
     boolean bidder = role.equals("BIDDER") && a != null;
     bidderActions.setVisible(bidder);
     cancel.setVisible(role.equals("ADMIN") && a != null);
+    if (chartBtn != null) {
+      chartBtn.setVisible(a != null);
+    }
     if (a == null) {
+      if (countDown != null) {
+        countDown.start(null);
+      }
+      historyChart.setAuction(null);
       title.setText("Chọn một phiên để xem chi tiết");
       details.setText("");
       price.setText("");
@@ -80,21 +94,21 @@ public class AuctionRoomController {
     boolean winner = model.user.get().id().equals(a.leaderId());
     title.setText(a.itemName() + " - " + a.status());
     details.setText(
-        a.description()
-            + "\n"
-            + a.itemInfo()
-            + "\nGiá khởi điểm: "
-            + a.startingPrice()
-            + " | Tiền cọc: "
-            + a.deposit()
-            + "\nBắt đầu: "
-            + a.start()
-            + " | Kết thúc: "
-            + a.end());
+            a.description()
+                    + "\n"
+                    + a.itemInfo()
+                    + "\nGiá khởi điểm: "
+                    + a.startingPrice()
+                    + " | Tiền cọc: "
+                    + a.deposit()
+                    + "\nBắt đầu: "
+                    + a.start()
+                    + " | Kết thúc: "
+                    + a.end());
     price.setText(
-        "Giá hiện tại: "
-            + a.currentPrice()
-            + (a.leader().isEmpty() ? "" : " - dẫn đầu: " + a.leader()));
+            "Giá hiện tại: "
+                    + a.currentPrice()
+                    + (a.leader().isEmpty() ? "" : " - dẫn đầu: " + a.leader()));
     join.setDisable((!open && !a.status().equals("RUNNING")) || a.joined());
     leave.setDisable(!open || !a.joined());
     bid.setDisable(!a.status().equals("RUNNING") || !a.joined());
@@ -102,6 +116,12 @@ public class AuctionRoomController {
     cancel.setDisable(!open && !a.status().equals("FINISHED"));
     history.getItems().setAll(a.bids().reversed());
     countDown.start(a);
+    historyChart.setAuction(a);
+  }
+
+  @FXML
+  private void openChart() {
+    historyChart.show();
   }
 
   private void act(String action) {
@@ -143,6 +163,4 @@ public class AuctionRoomController {
       amount.clear();
     }
   }
-
-
 }
