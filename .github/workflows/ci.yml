@@ -39,3 +39,36 @@ jobs:
           path: "**/target/surefire-reports/"
           if-no-files-found: warn
           retention-days: 7
+
+
+  package:
+    name: CD - Package Application
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Build application
+        run: .\mvnw.cmd -B -DskipTests package
+
+      - name: Upload application artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auction-uet-runtime-windows
+          path: |
+            target/auction-uet-1.0.0.jar
+            target/classes/
+            target/lib/
+          if-no-files-found: error
+          retention-days: 7

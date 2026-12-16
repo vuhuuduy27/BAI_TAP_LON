@@ -93,4 +93,25 @@ class AuctionTest {
     Thread.sleep(300);
     assertFalse(auction.addParticipant(new Bidder("chi", "123", "c@uet.vn", "Chi")));
   }
+
+
+  @Test
+  void finishAuctionChangesStatusToFinished() {
+    LocalDateTime start = LocalDateTime.now().minusMinutes(10);
+    LocalDateTime end = LocalDateTime.now().minusMinutes(5);
+
+    Auction auction =
+            new Auction(
+                    new Electronics("s", "Laptop", "Mới", "Dell", 12),
+                    100,
+                    10,
+                    start,
+                    end);
+
+    assertTrue(auction.finish());
+    assertEquals(AuctionStatus.FINISHED, auction.getStatus());
+
+    // Gọi kết thúc lần nữa thì không còn chuyển trạng thái mới.
+    assertFalse(auction.finish());
+  }
 }

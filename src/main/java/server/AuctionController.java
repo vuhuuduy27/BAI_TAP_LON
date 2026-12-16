@@ -5,6 +5,7 @@ import common.Protocol.BidDto;
 import common.Protocol.ItemDto;
 import common.Protocol.UserDto;
 import dao.DataStore;
+import exception.AuthenticationException;
 import exception.AuctionException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -135,14 +136,19 @@ public class AuctionController {
               };
           return require(ok, "Đăng ký thất bại: tên đăng nhập đã tồn tại hoặc thiếu thông tin");
         });
-    commands.put(
-        "login",
-        (s, p) -> {
-          require(s.user == null, "Bạn đã đăng nhập");
-          s.user = auth.login(text(p, "username"), text(p, "password"));
-          require(s.user != null, "Sai tài khoản/mật khẩu, bị khóa hoặc đang đăng nhập nơi khác");
-          return toDto(s.user);
-        });
+      commands.put(
+              "login",
+              (s, p) -> {
+                  require(s.user == null, "Bạn đã đăng nhập");
+                  s.user = auth.login(text(p, "username"), text(p, "password"));
+
+                  if (s.user == null) {
+                      throw new AuthenticationException(
+                              "Sai tài khoản/mật khẩu, bị khóa hoặc đang đăng nhập nơi khác");
+                  }
+
+                  return toDto(s.user);
+              });
     commands.put(
         "logout",
         (s, p) -> {
