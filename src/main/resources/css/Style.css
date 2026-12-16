@@ -179,75 +179,162 @@
     -fx-text-fill: #003366;
 }
 /* ---------- Thanh trên cùng ---------- */
+.app-root {
+    -fx-background-color: #eef2f7;
+}
 .topbar {
-    -fx-background-color: linear-gradient(to right, #002b5c, #004a99);
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);
+    -fx-background-color: #0f3a6b;
+    -fx-effect: dropshadow(gaussian, rgba(15, 58, 107, 0.25), 8, 0, 0, 2);
 }
-.brand-pill {
-    -fx-background-color: rgba(255, 255, 255, 0.14);
-    -fx-text-fill: white;
+.logo-badge {
+    -fx-background-color: white;
+    -fx-text-fill: #0f3a6b;
     -fx-font-weight: bold;
-    -fx-font-size: 12px;
-    -fx-padding: 6 12;
-    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-background-radius: 22;
+    -fx-min-width: 44px;
+    -fx-min-height: 44px;
+    -fx-max-width: 44px;
+    -fx-max-height: 44px;
+    -fx-alignment: center;
 }
-.info-pill {
-    -fx-background-color: rgba(255, 255, 255, 0.12);
-    -fx-border-color: rgba(255, 255, 255, 0.18);
-    -fx-border-radius: 10;
+.wallet-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
     -fx-background-radius: 10;
-    -fx-padding: 6 12;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 10;
+    -fx-padding: 6 8 6 14;
 }
-.info-name {
+.wallet-stat {
+    -fx-spacing: 1;
+    -fx-min-width: 96px;
+}
+.stat-caption {
+    -fx-text-fill: #9fc3ea;
+    -fx-font-size: 11px;
+}
+.stat-value {
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-font-size: 13px;
+    -fx-font-size: 14px;
 }
-.role-badge {
-    -fx-background-color: #38bdf8;
-    -fx-text-fill: #0c1e33;
-    -fx-font-weight: bold;
-    -fx-font-size: 10px;
-    -fx-padding: 2 7;
-    -fx-background-radius: 6;
+.stat-available {
+    -fx-text-fill: #4ade80;
 }
-.info-caption {
-    -fx-text-fill: #bfdbfe;
-    -fx-font-size: 12px;
-}
-.info-value {
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-font-size: 13px;
-}
-.topbar-input {
-    -fx-background-color: rgba(255, 255, 255, 0.95);
+.amount-input {
+    -fx-background-color: white;
     -fx-background-radius: 8;
     -fx-border-radius: 8;
-    -fx-padding: 6 10;
-    -fx-pref-height: 36px;
+    -fx-padding: 7 10;
+    -fx-pref-width: 150px;
+    -fx-font-size: 13px;
 }
-.btn-topup {
-    -fx-background-color: #e0f2fe;
-    -fx-text-fill: #003366;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 7 14;
-    -fx-cursor: hand;
-}
-.btn-withdraw {
-    -fx-background-color: #d1fae5;
-    -fx-text-fill: #065f46;
-    -fx-font-weight: bold;
-    -fx-background-radius: 8;
-    -fx-padding: 7 14;
-    -fx-cursor: hand;
-}
-.btn-logout {
-    -fx-background-color: #b91c1c;
+.btn-primary-blue {
+    -fx-background-color: #2f7bd8;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-background-radius: 8;
-    -fx-padding: 7 14;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+.btn-primary-blue:hover {
+    -fx-background-color: #256bc0;
+}
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: rgba(255, 255, 255, 0.55);
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+.btn-outline:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+.user-chip {
+    -fx-background-color: white;
+    -fx-background-radius: 22;
+    -fx-padding: 5 12 5 6;
+    -fx-cursor: hand;
+}
+.avatar {
+    -fx-background-color: #f17171;
+    -fx-text-fill: #0f3a6b;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 18;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-width: 34px;
+    -fx-max-height: 34px;
+    -fx-alignment: center;
+}
+.user-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+.role-badge {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1d4ed8;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+.user-caret {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+/* Menu thả xuống của tài khoản */
+.user-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 14, 0, 0, 4);
+}
+.user-menu .menu-item:focused,
+.user-menu .menu-item:hover {
+    -fx-background-color: transparent;
+}
+.menu-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.menu-role {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+.menu-logout {
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: bold;
+    -fx-background-color: #fee2e2;
+    -fx-background-radius: 8;
+    -fx-padding: 7 12;
+    -fx-cursor: hand;
+}
+.menu-logout:hover {
+    -fx-background-color: #fecaca;
+}
+
+/* Khung trắng bo góc dùng cho các panel nội dung (auctions.fxml, room.fxml...) */
+.panel-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 12, 0, 0, 2);
+}
+/* Bỏ viền xanh khi focus và hiện bàn tay khi trỏ chuột */
+.button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.btn-logout,
+.btn-primary-blue,
+.btn-outline {
     -fx-cursor: hand;
 }
