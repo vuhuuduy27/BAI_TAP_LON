@@ -1,50 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox spacing="12" style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe4f0; -fx-border-radius: 12; -fx-border-width: 1; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-effect: dropshadow(three-pass-box, rgba(0, 51, 102, 0.08), 14, 0, 0, 3);" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1" fx:controller="client.AuctionRoomController">
-    <padding>
-        <Insets bottom="16" left="16" right="16" top="16" />
-    </padding>
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="client.AuctionRoomController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            style="-fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0;">
+    <VBox spacing="10"
+          styleClass="panel-card"
+          style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
+        <padding>
+            <Insets top="14" right="18" bottom="14" left="18"/>
+        </padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="8">
-        <Label style="-fx-background-color: #e8f0fe; -fx-text-fill: #004a99; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 20;" text="CHI TIẾT PHÒNG ĐẤU GIÁ" />
-        <Region HBox.hgrow="ALWAYS" />
-        <Label fx:id="countdown" style="-fx-background-color: #fef3c7; -fx-text-fill: #b45309; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 20;" text="Còn lại: --:--" />
-    </HBox>
+        <!-- Hàng 1: Tiêu đề mục + Đồng hồ đếm ngược -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="CHI TIẾT PHÒNG ĐẤU GIÁ"
+                   style="-fx-text-fill: #0f3a6b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countdown" text="Còn lại: --:--"
+                   style="-fx-background-color: #fef3c7; -fx-text-fill: #b45309; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12; -fx-background-radius: 20;"/>
+        </HBox>
 
-    <Label fx:id="title" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #003366;" wrapText="true" />
+        <!-- Tên sản phẩm -->
+        <Label fx:id="title" text="Chọn một phiên để xem chi tiết" wrapText="true"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
 
-    <VBox spacing="8" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12;">
-        <Label fx:id="details" minHeight="-Infinity" style="-fx-font-size: 13px; -fx-text-fill: #334155; -fx-line-spacing: 2;" wrapText="true" />
-        <Separator />
-        <Label fx:id="price" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #047857;" />
+        <!-- Hàng 2: Chia 2 cột (Trái: Thông tin phiên | Phải: Thẻ Giá hiện tại) -->
+        <HBox fx:id="infoRow" spacing="12" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS" spacing="4"
+                  style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10 14;">
+                <Label fx:id="details" wrapText="true"
+                       style="-fx-text-fill: #334155; -fx-font-size: 13px; -fx-line-spacing: 2;"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="3" minWidth="150" prefWidth="165"
+                  style="-fx-background-color: #e8f5ee; -fx-background-radius: 12; -fx-padding: 10 14;">
+                <Label text="Giá hiện tại"
+                       style="-fx-text-fill: #475569; -fx-font-size: 12px;"/>
+                <Label fx:id="price" text="0"
+                       style="-fx-text-fill: #15803d; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label fx:id="leaderLabel" text=""
+                       style="-fx-text-fill: #166534; -fx-font-size: 11px;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Hàng 3: Khung thao tác 3 dòng cho BIDDER -->
+        <VBox fx:id="bidderActions"
+              style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-background-radius: 12;">
+            <!-- Dòng 1: Tham gia / Rời phiên -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 14;">
+                <VBox spacing="1" HBox.hgrow="ALWAYS">
+                    <Label text="Tham gia" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+                    <Label fx:id="depositHint" text="Đặt cọc để được đặt giá" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                </VBox>
+                <Button fx:id="join" text="Tham gia" onAction="#join"
+                        style="-fx-background-color: #0f3a6b; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
+                <Button fx:id="leave" text="Rời phiên" onAction="#leave"
+                        style="-fx-background-color: white; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 13; -fx-cursor: hand;"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Dòng 2: Đặt giá -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 14;">
+                <VBox spacing="1" HBox.hgrow="ALWAYS">
+                    <Label text="Đặt giá" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+                    <Label fx:id="bidHint" text="Phải cao hơn giá hiện tại" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                </VBox>
+                <TextField fx:id="amount" promptText="Nhập giá đặt" prefWidth="140"
+                           style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 10;"/>
+                <Button fx:id="bid" text="Đặt giá" onAction="#bid"
+                        style="-fx-background-color: #2e8555; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Dòng 3: Thanh toán -->
+            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 14;">
+                <VBox spacing="1" HBox.hgrow="ALWAYS">
+                    <Label text="Thanh toán" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0f172a;"/>
+                    <Label text="Dành cho người thắng" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                </VBox>
+                <Button fx:id="pay" text="Thanh toán" onAction="#pay"
+                        style="-fx-background-color: #f59e0b; -fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Nút Hủy phiên (chỉ hiện khi đăng nhập bằng ADMIN) -->
+        <Button fx:id="cancel" text="Hủy phiên" onAction="#cancel"
+                style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
+
+        <!-- Hàng 4: Tiêu đề Lịch sử đặt giá + Nút bật/tắt biểu đồ -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Lịch sử đặt giá"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="chartBtn" text="Xem biểu đồ giá" onAction="#toggleChart"
+                    style="-fx-background-color: #e8f0fe; -fx-text-fill: #0f3a6b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 5 12; -fx-cursor: hand;"/>
+        </HBox>
+
+        <AreaChart fx:id="priceChart" animated="false" legendVisible="false"
+                   horizontalGridLinesVisible="true" verticalGridLinesVisible="true"
+                   minHeight="240" prefHeight="260" visible="false">
+            <xAxis>
+                <CategoryAxis label="Lượt đặt giá" tickLabelsVisible="true" tickMarkVisible="true"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis forceZeroInRange="false" label="Giá"
+                            minorTickVisible="false" tickLabelsVisible="true" tickMarkVisible="true"/>
+            </yAxis>
+        </AreaChart>
+
+        <TableView fx:id="history" minHeight="135" prefHeight="155" VBox.vgrow="ALWAYS"
+                   style="-fx-border-color: #cbd5e1; -fx-border-style: dashed; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <placeholder>
+                <Label text="Chưa có lượt đặt giá" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+            </placeholder>
+        </TableView>
     </VBox>
-
-    <FlowPane fx:id="bidderActions" hgap="8" minHeight="-Infinity" vgap="8">
-        <Button fx:id="join" onAction="#join" style="-fx-background-color: #004a99; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 14; -fx-cursor: hand;" text="Tham gia (đặt cọc)" />
-        <Button fx:id="leave" onAction="#leave" style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 7 14; -fx-cursor: hand;" text="Rời phiên" />
-        <TextField fx:id="amount" prefWidth="130" promptText="Giá đặt" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10; -fx-font-size: 13px; -fx-text-fill: #0f172a;" />
-        <Button fx:id="bid" onAction="#bid" style="-fx-background-color: #0f766e; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;" text="Đặt giá" />
-        <Button fx:id="pay" onAction="#pay" style="-fx-background-color: #d97706; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 14; -fx-cursor: hand;" text="Thanh toán" />
-    </FlowPane>
-
-    <Button fx:id="cancel" onAction="#cancel" style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 14; -fx-cursor: hand;" text="Hủy phiên (Admin)" />
-
-    <Separator />
-
-    <Label style="-fx-text-fill: #003366; -fx-font-size: 14.5px; -fx-font-weight: bold;" text="Lịch sử đặt giá" />
-    <Button fx:id="chartBtn" mnemonicParsing="false" onAction="#openChart" text="Biểu đồ lịch sử giá" />
-
-    <TableView fx:id="history" minHeight="180" style="-fx-background-color: #ffffff; -fx-border-color: #dbe4f0; -fx-border-radius: 8; -fx-background-radius: 8;" VBox.vgrow="ALWAYS">
-    </TableView>
-</VBox>
+</ScrollPane>

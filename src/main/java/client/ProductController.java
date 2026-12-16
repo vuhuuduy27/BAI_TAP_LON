@@ -5,7 +5,6 @@ import common.Protocol.ItemDto;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
@@ -37,67 +36,57 @@ public class ProductController {
     Views.column(table, "Thông tin", 450, ItemDto::info);
     Views.bind(table, model.items, ItemDto::id);
     table
-        .getSelectionModel()
-        .selectedItemProperty()
-        .addListener(
-            (o, old, now) -> {
-              if (now != null && (old == null || !old.id().equals(now.id()))) {
-                name.setText(now.name());
-                description.setText(now.description());
-              }
-            });
+            .getSelectionModel()
+            .selectedItemProperty()
+            .addListener(
+                    (o, old, now) -> {
+                      if (now != null && (old == null || !old.id().equals(now.id()))) {
+                        name.setText(now.name());
+                        description.setText(now.description());
+                      }
+                    });
   }
 
   @FXML
   private void create() {
     model.send(
-        "createItem",
-        Map.of(
-            "Loại sản phẩm",
-            type.getValue(),
-            "Tên sản phẩm",
-            name.getText(),
-            "Mô tả",
-            description.getText(),
-            "Hãng/Tác giả",
-            maker.getText(),
-            "Bảo hành",
-            number.getText()));
-//            "mileage",
-//            mileage.getText()));
+            "createItem",
+            Map.of(
+                    "type", type.getValue(),
+                    "name", name.getText(),
+                    "description", description.getText(),
+                    "maker", maker.getText(),
+                    "number", number.getText(),
+                    "mileage", mileage == null ? "" : mileage.getText()));
   }
 
   @FXML
   private void update() {
     withSelected(
-        "updateItem", Map.of("Tên sản phẩm", name.getText(), "Mô tả", description.getText()),
+            "updateItem",
+            Map.of("name", name.getText(), "description", description.getText()),
             data -> showInfo("Sửa sản phẩm thành công"));
   }
 
   @FXML
   private void delete() {
-    withSelected("deleteItem", Map.of(),
-            data -> showInfo("Xóa thành công"));
+    withSelected("deleteItem", Map.of(), data -> showInfo("Xóa thành công"));
   }
 
   @FXML
   private void openAuction() {
     withSelected(
-        "createAuction",
-        Map.of(
-            "Giá khởi điểm",
-            price.getText(),
-            "Tiền cọc",
-            deposit.getText(),
-            "Thời gian chờ đến phiên",
-            delay.getText(),
-            "Kéo dài trong bao nhiêu phút",
-            duration.getText()),
+            "createAuction",
+            Map.of(
+                    "price", price.getText(),
+                    "deposit", deposit.getText(),
+                    "delayMinutes", delay.getText(),
+                    "durationMinutes", duration.getText()),
             data -> showInfo("Mở phiên đấu giá thành công"));
-
   }
 
-  private void withSelected(String action, Map<String, String> params, Consumer<JsonElement> onSuccess) {
+  private void withSelected(
+          String action, Map<String, String> params, Consumer<JsonElement> onSuccess) {
     ItemDto item = table.getSelectionModel().getSelectedItem();
     if (item == null) {
       ClientModel.showError("Hãy chọn một sản phẩm trong bảng");

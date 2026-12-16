@@ -3,80 +3,60 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="client.MainController"
             stylesheets="@../css/Style.css"
-            style="-fx-background-color: #f4f7fb; -fx-font-family: 'Segoe UI', Arial, sans-serif;">
+            styleClass="app-root"
+            style="-fx-font-family: 'Segoe UI', Arial, sans-serif;">
     <top>
-        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="topbar">
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
             <padding>
-                <Insets top="10" right="16" bottom="10" left="16"/>
+                <Insets top="10" right="20" bottom="10" left="20"/>
             </padding>
 
-            <Label text="AUCTION UET" styleClass="brand-pill"/>
+            <ImageView fitWidth="44" fitHeight="44" preserveRatio="true">
+                <image>
+                    <Image url="@../images/UET.png"/>
+                </image>
+            </ImageView>
 
-            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="info-pill">
-                <Label fx:id="account" styleClass="info-name"/>
-                <Label fx:id="roleBadge" styleClass="role-badge"/>
-            </HBox>
 
-            <HBox fx:id="balanceBox" spacing="6" alignment="CENTER_LEFT" styleClass="info-pill">
-                <Label fx:id="balanceCaption" styleClass="info-caption"/>
-                <Label fx:id="balanceLabel" styleClass="info-value"/>
-            </HBox>
-
-            <HBox fx:id="availableBox" spacing="6" alignment="CENTER_LEFT" styleClass="info-pill">
-                <Label text="Khả dụng:" styleClass="info-caption"/>
-                <Label fx:id="availableLabel" styleClass="info-value"/>
+            <HBox fx:id="wallet" alignment="CENTER_LEFT" spacing="12" styleClass="wallet-panel"
+                  managed="${wallet.visible}">
+                <Label text="💳" style="-fx-text-fill: #93c5fd; -fx-font-size: 16px;"/>
+                <VBox fx:id="balanceBox" styleClass="wallet-stat" managed="${balanceBox.visible}">
+                    <Label fx:id="balanceCaption" text="Số dư" styleClass="stat-caption"/>
+                    <Label fx:id="balanceLabel" styleClass="stat-value"/>
+                </VBox>
+                <Separator orientation="VERTICAL" styleClass="wallet-divider"
+                           visible="${availableBox.visible}" managed="${availableBox.visible}"/>
+                <VBox fx:id="availableBox" styleClass="wallet-stat" managed="${availableBox.visible}">
+                    <Label text="Khả dụng" styleClass="stat-caption"/>
+                    <Label fx:id="availableLabel" styleClass="stat-value, stat-available"/>
+                </VBox>
+                <TextField fx:id="amount" promptText="Số tiền rút" styleClass="amount-input"/>
+                <Button fx:id="topUpButton" text="Nạp tiền" onAction="#topUp"
+                        managed="${topUpButton.visible}" styleClass="btn-primary-blue"/>
+                <Button fx:id="withdrawButton" text="Rút tiền" onAction="#withdraw"
+                        managed="${withdrawButton.visible}" styleClass="btn-primary-blue"/>
             </HBox>
 
             <Region HBox.hgrow="ALWAYS"/>
 
-            <HBox fx:id="wallet" spacing="8" alignment="CENTER_LEFT" managed="${wallet.visible}">
-                <TextField fx:id="amount" promptText="Số tiền" prefWidth="150" styleClass="topbar-input"/>
-                <Button fx:id="topUpButton" text="Nạp tiền" onAction="#topUp"
-                        managed="${topUpButton.visible}" styleClass="btn-topup"/>
-                <Button fx:id="withdrawButton" text="Rút tiền" onAction="#withdraw"
-                        managed="${withdrawButton.visible}" styleClass="btn-withdraw"/>
+            <HBox fx:id="userChip" alignment="CENTER_LEFT" spacing="10" styleClass="user-chip">
+                <Label fx:id="avatar" styleClass="avatar"/>
+                <Label fx:id="account" styleClass="user-name"/>
+                <Label fx:id="roleBadge" styleClass="role-badge"/>
+                <Label text="▾" styleClass="user-caret"/>
             </HBox>
-
-            <Button text="Đăng xuất" onAction="#logout" styleClass="btn-logout"/>
         </HBox>
     </top>
 
-    <!--    <top>-->
-<!--        <HBox spacing="12" alignment="CENTER_LEFT"-->
-<!--              style="-fx-background-color: linear-gradient(to right, #002b5c, #004a99); -fx-effect: dropshadow(three-pass-box, rgba(0, 34, 68, 0.18), 10, 0, 0, 2);">-->
-<!--            <padding>-->
-<!--                <Insets top="12" right="18" bottom="12" left="18"/>-->
-<!--            </padding>-->
-
-<!--            <Label text="AUCTION UET"-->
-<!--                   style="-fx-background-color: rgba(255, 255, 255, 0.16); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 11.5px; -fx-padding: 5 10; -fx-background-radius: 6;"/>-->
-
-<!--            <Label fx:id="account"-->
-<!--                   style="-fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13.5px;"/>-->
-
-<!--            <Region HBox.hgrow="ALWAYS"/>-->
-
-<!--            <HBox fx:id="wallet" spacing="8" alignment="CENTER_LEFT" managed="${wallet.visible}">-->
-<!--                <TextField fx:id="amount" promptText="Số tiền" prefWidth="140"-->
-<!--                           style="-fx-background-color: #ffffff; -fx-border-color: #93c5fd; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 6 10; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;"/>-->
-<!--                <Button fx:id="topUpButton" text="Nạp tiền" onAction="#topUp" managed="${topUpButton.visible}"-->
-<!--                        style="-fx-background-color: #e0f2fe; -fx-text-fill: #003366; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
-<!--                <Button fx:id="withdrawButton" text="Rút tiền" onAction="#withdraw" managed="${withdrawButton.visible}"-->
-<!--                        style="-fx-background-color: #d1fae5; -fx-text-fill: #065f46; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-background-radius: 7; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
-<!--            </HBox>-->
-
-<!--            <Button text="Đăng xuất" onAction="#logout"-->
-<!--                    style="-fx-background-color: rgba(255, 255, 255, 0.14); -fx-text-fill: #ffffff; -fx-border-color: rgba(255, 255, 255, 0.35); -fx-border-radius: 7; -fx-background-radius: 7; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 6 14; -fx-cursor: hand;"/>-->
-<!--        </HBox>-->
-<!--    </top>-->
-
     <center>
-        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE"
-                 style="-fx-background-color: #f4f7fb;">
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
             <Tab text="Phiên đấu giá">
                 <fx:include fx:id="auctions" source="auctions.fxml"/>
             </Tab>
