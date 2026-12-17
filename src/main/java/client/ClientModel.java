@@ -67,6 +67,9 @@ public class ClientModel {
   }
 
   static void showError(String message) {
-    new Alert(Alert.AlertType.ERROR, message).show();
+    Alert alert = new Alert(Alert.AlertType.ERROR, message);
+    alert.setTitle("Lỗi");
+    alert.setHeaderText(null);
+    alert.show();
   }
 }

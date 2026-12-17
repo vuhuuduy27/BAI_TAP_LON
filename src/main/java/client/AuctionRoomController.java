@@ -225,15 +225,19 @@ public class AuctionRoomController {
 
   @FXML
   private void bid() {
-    if (auction != null) {
-      model.send("bid", Map.of("auctionId", auction.id(), "amount", amount.getText()));
-      // Hiển thị thông báo
-      Alert alert = new Alert(Alert.AlertType.INFORMATION);
-      alert.setTitle("Thông báo");
-      alert.setHeaderText(null);
-      alert.setContentText("Đặt giá thành công");
-      alert.showAndWait();
-      amount.clear();
+    if (auction == null) {
+      return;
     }
+    model.request(
+            "bid",
+            Map.of("auctionId", auction.id(), "amount", amount.getText().trim()),
+            data -> {
+              Alert alert = new Alert(Alert.AlertType.INFORMATION);
+              alert.setTitle("Thông báo");
+              alert.setHeaderText(null);
+              alert.setContentText("Đặt giá thành công");
+              alert.show();
+              amount.clear();
+            });
   }
 }
