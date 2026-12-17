@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -94,9 +97,26 @@
         <Button fx:id="cancel" text="Hủy phiên" onAction="#cancel"
                 style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
 
-        <!-- Hàng 4: Lịch sử đặt giá -->
-        <Label text="Lịch sử đặt giá"
-               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+        <!-- Hàng 4: Tiêu đề Lịch sử đặt giá + Nút bật/tắt biểu đồ -->
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label text="Lịch sử đặt giá"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="chartBtn" text="Xem biểu đồ giá" onAction="#toggleChart"
+                    style="-fx-background-color: #e8f0fe; -fx-text-fill: #0f3a6b; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 5 12; -fx-cursor: hand;"/>
+        </HBox>
+
+        <AreaChart fx:id="priceChart" animated="false" legendVisible="false"
+                   horizontalGridLinesVisible="true" verticalGridLinesVisible="true"
+                   minHeight="240" prefHeight="260" visible="false">
+            <xAxis>
+                <CategoryAxis label="Lượt đặt giá" tickLabelsVisible="true" tickMarkVisible="true"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis forceZeroInRange="false" label="Giá"
+                            minorTickVisible="false" tickLabelsVisible="true" tickMarkVisible="true"/>
+            </yAxis>
+        </AreaChart>
 
         <TableView fx:id="history" minHeight="135" prefHeight="155" VBox.vgrow="ALWAYS"
                    style="-fx-border-color: #cbd5e1; -fx-border-style: dashed; -fx-border-radius: 10; -fx-background-radius: 10;">

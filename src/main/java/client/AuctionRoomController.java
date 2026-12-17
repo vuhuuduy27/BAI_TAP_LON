@@ -3,10 +3,10 @@ package client;
 import common.Protocol.AuctionDto;
 import common.Protocol.BidDto;
 import java.util.Map;
-
 import javafx.beans.binding.Bindings;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
+import javafx.scene.chart.AreaChart;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -26,8 +26,13 @@ public class AuctionRoomController {
   @FXML
   private Label depositHint;
 
-  @FXML
-  private Label bidHint;
+  @FXML  private HBox infoRow;
+
+  @FXML  private Label leaderLabel;
+
+  @FXML  private Label depositHint;
+
+  @FXML  private Label bidHint;
 
   @FXML
   private Label details;
@@ -53,6 +58,10 @@ public class AuctionRoomController {
   @FXML
   private Button pay;
 
+  @FXML  private Button chartBtn;
+
+  @FXML  private AreaChart<String, Number> priceChart;
+
   @FXML
   private Button cancel;
 
@@ -65,10 +74,14 @@ public class AuctionRoomController {
   private ClientModel model;
   private AuctionDto auction;
   private AuctionCountdown countDown;
+  private PriceHistoryChart historyChart;
 
   void init(ClientModel model, ObservableValue<AuctionDto> selected) {
 
     this.model = model;
+    this.countDown = new AuctionCountdown(countdown, () -> model.refresh());
+    this.historyChart = new PriceHistoryChart(priceChart);
+
     Views.column(history, "Thời gian", 130, BidDto::time);
     Views.column(history, "Người đặt", 130, BidDto::bidder);
     Views.column(history, "Giá", 110, BidDto::amount);
@@ -76,18 +89,22 @@ public class AuctionRoomController {
     double[] ratios = {0.36, 0.34, 0.30};
     for (int i = 0; i < ratios.length; i++) {
       history.getColumns().get(i).prefWidthProperty().bind(
-              Bindings.max(0, history.widthProperty().subtract(2)).multiply(ratios[i]));
+              Bindings.max(0, history.widthProperty().subtract(18)).multiply(ratios[i]));
     }
 
     infoRow.managedProperty().bind(infoRow.visibleProperty());
     leaderLabel.managedProperty().bind(leaderLabel.visibleProperty());
     bidderActions.managedProperty().bind(bidderActions.visibleProperty());
     cancel.managedProperty().bind(cancel.visibleProperty());
+    if (chartBtn != null) {
+      chartBtn.managedProperty().bind(chartBtn.visibleProperty());
+    }
+    if (priceChart != null) {
+      priceChart.managedProperty().bind(priceChart.visibleProperty());
+    }
 
     selected.addListener((o, old, now) -> show(now));
     show(null);
-
-    countDown = new AuctionCountdown(countdown, () -> model.refresh());
   }
 
   private void show(AuctionDto a) {
@@ -98,8 +115,21 @@ public class AuctionRoomController {
     infoRow.setVisible(a != null);
     bidderActions.setVisible(bidder);
     cancel.setVisible(role.equals("ADMIN") && a != null);
+    if (chartBtn != null) {
+      chartBtn.setVisible(a != null);
+    }
 
     if (a == null) {
+      if (countDown != null) {
+        countDown.start(null);
+      }
+      if (priceChart != null) {
+        priceChart.setVisible(false);
+      }
+      if (chartBtn != null) {
+        chartBtn.setText("Xem biểu đồ giá");
+      }
+      historyChart.update(null);
       title.setText("Chọn một phiên để xem chi tiết");
       details.setText("");
       price.setText("");
@@ -141,6 +171,22 @@ public class AuctionRoomController {
 
     history.getItems().setAll(a.bids().reversed());
     countDown.start(a);
+    historyChart.update(a);
+  }
+
+  @FXML
+  private void toggleChart() {
+    if (priceChart == null) {
+      return;
+    }
+    boolean nextVisible = !priceChart.isVisible();
+    priceChart.setVisible(nextVisible);
+    if (nextVisible) {
+      historyChart.update(auction);
+    }
+    if (chartBtn != null) {
+      chartBtn.setText(nextVisible ? "Ẩn biểu đồ giá" : "Xem biểu đồ giá");
+    }
   }
 
   private void act(String action) {

@@ -75,6 +75,7 @@ public class MainController {
     wallet.setVisible(role.equals("BIDDER") || role.equals("SELLER"));
     topUpButton.setVisible(role.equals("BIDDER"));
     withdrawButton.setVisible(role.equals("SELLER"));
+    amount.setPromptText(role.equals("BIDDER") ? "Số tiền nạp" : "Số tiền rút");
 
     if (!role.equals("SELLER")) {
       tabs.getTabs().remove(productsTab);
