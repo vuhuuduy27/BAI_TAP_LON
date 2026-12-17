@@ -26,7 +26,6 @@
 14. [Cấu trúc thư mục](#14-cấu-trúc-thư-mục)
 15. [Đối chiếu với yêu cầu đề bài](#15-đối-chiếu-với-yêu-cầu-đề-bài)
 16. [Hạn chế và hướng phát triển](#16-hạn-chế-và-hướng-phát-triển)
-17. [Thành viên nhóm](#17-thành-viên-nhóm)
 
 ---
 
