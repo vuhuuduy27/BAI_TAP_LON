@@ -33,6 +33,7 @@ class PaymentTest {
             .filter(a -> a.getItem().getId().equals(itemId))
             .findFirst()
             .orElseThrow();
+    auction.configureAntiSniping(0, 0); // tắt gia hạn để phiên ngắn của test kịp kết thúc
     assertTrue(auctions.joinAuction(winner, auction.getId()));
     assertTrue(auctions.joinAuction(loser, auction.getId()));
     Thread.sleep(150);

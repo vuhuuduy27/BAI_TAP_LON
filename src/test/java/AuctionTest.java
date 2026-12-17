@@ -114,4 +114,20 @@ class AuctionTest {
     // Gọi kết thúc lần nữa thì không còn chuyển trạng thái mới.
     assertFalse(auction.finish());
   }
+
+  @Test
+  void bidNearEndExtendsAuction() throws InterruptedException {
+    Auction auction = running(5_000);
+    LocalDateTime before = auction.getEndTime();
+    auction.addBid(bid(auction, 150));
+    assertEquals(before.plusSeconds(60), auction.getEndTime());
+  }
+
+  @Test
+  void earlyBidDoesNotExtend() throws InterruptedException {
+    Auction auction = running(120_000);
+    LocalDateTime before = auction.getEndTime();
+    auction.addBid(bid(auction, 150));
+    assertEquals(before, auction.getEndTime());
+  }
 }
