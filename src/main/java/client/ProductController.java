@@ -150,7 +150,7 @@ public class ProductController {
       }
       case "VEHICLE" -> {
         maker.setPromptText("Hãng xe");
-        number.setPromptText("Số năm đã sử dụng");
+        number.setPromptText("Năm sản xuất");
       }
       default -> {
         maker.setPromptText("Hãng / Tác giả");
