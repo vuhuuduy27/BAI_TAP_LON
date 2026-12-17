@@ -10,8 +10,10 @@ import model.Auction;
 import model.AuctionStatus;
 import model.Bid;
 import model.item.Item;
+import model.user.Admin;
 import model.user.Bidder;
 import model.user.Seller;
+import model.user.User;
 
 public class AuctionService {
   private final AuctionManager auctionManager = AuctionManager.getInstance();
@@ -90,11 +92,62 @@ public class AuctionService {
     auction.addBid(new Bid(auctionId, bidder.getId(), amount));
   }
 
-  /** Hủy phiên chưa bắt đầu và hoàn cọc cho mọi người tham gia. */
-  public boolean cancelAuction(String auctionId) {
+
+  /**
+   * Hủy phiên đấu giá theo quyền của người yêu cầu.
+   *
+   * Admin:
+   * - Được hủy phiên OPEN.
+   * - Được hủy phiên RUNNING.
+   *
+   * Seller:
+   * - Chỉ được hủy phiên thuộc sở hữu của mình.
+   * - Chỉ được hủy phiên OPEN.
+   *
+   * Sau khi hủy, hoàn lại tiền đặt cọc cho tất cả Bidder.
+   */
+  public synchronized boolean cancelAuction(User requester, String auctionId) {
+    // 1. Kiểm tra người yêu cầu hợp lệ.
+    if (requester == null || !requester.isActive()
+            || auctionId == null || auctionId.isBlank()) {
+      return false;
+    }
+    // 2. Tìm phiên đấu giá.
     Auction auction = getAuction(auctionId);
-    if (auction == null || !auction.cancel()) return false;
-    auction.getParticipants().forEach(bidder -> bidder.refundDeposit(auctionId));
+    if (auction == null) {
+      return false;
+    }
+    // 3. Xác định trạng thái hiện tại của phiên.
+    AuctionStatus status = auction.getStatus();
+    // 4. Kiểm tra quyền hủy.
+    if (requester instanceof Admin) {
+      // Admin được hủy OPEN và RUNNING.
+      if (status != AuctionStatus.OPEN
+              && status != AuctionStatus.RUNNING) {
+        return false;
+      }
+    } else if (requester instanceof Seller seller) {
+      // Seller chỉ được hủy phiên của chính mình.
+      String sellerId = auction.getItem().getSellerId();
+      if (!sellerId.equals(seller.getId())) {
+        return false;
+      }
+      // Seller chỉ được hủy phiên chưa bắt đầu.
+      if (status != AuctionStatus.OPEN) {
+        return false;
+      }
+    } else {
+      // Bidder và các loại User khác không được hủy.
+      return false;
+    }
+    // 5. Chuyển trạng thái phiên sang CANCELED.
+    if (!auction.cancel()) {
+      return false;
+    }
+    // 6. Hoàn lại tiền đặt cọc cho tất cả người tham gia.
+    for (Bidder bidder : auction.getParticipants()) {
+      bidder.refundDeposit(auctionId);
+    }
     return true;
   }
 
