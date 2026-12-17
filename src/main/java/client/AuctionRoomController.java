@@ -168,7 +168,7 @@ public class AuctionRoomController {
     bidHint.setText("Phải cao hơn " + a.currentPrice());
 
     join.setDisable((!open && !a.status().equals("RUNNING")) || a.joined());
-    leave.setDisable(!open || !a.joined());
+    leave.setDisable((!open && !a.status().equals("RUNNING")) || !a.joined());
     bid.setDisable(!a.status().equals("RUNNING") || !a.joined());
     pay.setDisable(!a.status().equals("FINISHED") || !winner);
     boolean running = a.status().equals("RUNNING");

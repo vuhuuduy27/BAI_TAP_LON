@@ -250,7 +250,7 @@ public class AuctionController {
         (s, p) ->
             require(
                 auctions.leaveAuction(as(s, Bidder.class), text(p, "auctionId")),
-                "Chỉ rời được phiên chưa bắt đầu mà bạn đã tham gia"));
+                "Chỉ được rời phiên khi chưa đặt giá"));
     commands.put(
         "bid",
         (s, p) -> {
@@ -366,10 +366,9 @@ public class AuctionController {
     Vehicle v = (Vehicle) item;
     return "Phương tiện - Hãng "
         + v.getBrand()
-        + " - Đã sử dụng được "
+        + " - Năm sản xuất "
         + v.getModelYear()
-        + " năm"
-        + "- Đã đi được "
+        + " - Đã đi "
         + v.getMileage()
         + " km";
   }

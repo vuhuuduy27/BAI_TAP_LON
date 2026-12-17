@@ -159,7 +159,7 @@ public class Auction implements java.io.Serializable {
   /** Loại Bidder khỏi phiên nếu phiên chưa chạy và Bidder chưa từng đặt giá. */
   public synchronized boolean removeParticipant(String bidderId) {
     refreshStatus();
-    if (bidderId == null || bidderId.isBlank() || status != AuctionStatus.OPEN) return false;
+    if (bidderId == null || bidderId.isBlank() || status != AuctionStatus.OPEN && status != AuctionStatus.RUNNING) return false;
     if (bids.stream().anyMatch(b -> b.getBidderId().equals(bidderId))) return false;
     return participants.remove(bidderId) != null;
   }

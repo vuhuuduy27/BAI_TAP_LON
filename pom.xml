@@ -85,6 +85,71 @@
                 </executions>
             </plugin>
 
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+
+                <executions>
+                    <!-- JAR dành cho Client -->
+                    <execution>
+                        <id>client-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>client</classifier>
+
+                            <includes>
+                                <include>client/**</include>
+                                <include>common/**</include>
+                                <include>exception/**</include>
+                                <include>view/**</include>
+                                <include>css/**</include>
+                                <include>images/**</include>
+                            </includes>
+
+                            <archive>
+                                <manifest>
+                                    <mainClass>client.ClientMain</mainClass>
+                                </manifest>
+                            </archive>
+                        </configuration>
+                    </execution>
+
+                    <!-- JAR dành cho Server -->
+                    <execution>
+                        <id>server-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>server</classifier>
+
+                            <includes>
+                                <include>server/**</include>
+                                <include>common/**</include>
+                                <include>dao/**</include>
+                                <include>exception/**</include>
+                                <include>factory/**</include>
+                                <include>manager/**</include>
+                                <include>model/**</include>
+                                <include>service/**</include>
+                                <include>util/**</include>
+                            </includes>
+
+                            <archive>
+                                <manifest>
+                                    <mainClass>server.ServerMain</mainClass>
+                                </manifest>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
         </plugins>
     </build>
 </project>
