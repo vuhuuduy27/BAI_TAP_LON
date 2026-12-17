@@ -106,9 +106,18 @@ public class AuctionRoomController {
     auction = a;
     String role = model.user.get() == null ? "" : model.user.get().role();
     boolean bidder = role.equals("BIDDER") && a != null;
+    boolean admin = role.equals("ADMIN");
+    boolean seller = role.equals("SELLER");
+    // Seller chỉ được hủy phiên thuộc sở hữu của mình.
+    boolean owner = seller
+            && a != null
+            && model.user.get().id().equals(a.sellerId());
+    // Admin và Seller sở hữu phiên mới nhìn thấy nút Hủy.
+    boolean canSeeCancel = a != null && (admin || owner);
     infoRow.setVisible(a != null);
     bidderActions.setVisible(bidder);
-    cancel.setVisible(role.equals("ADMIN") && a != null);
+    cancel.setVisible(canSeeCancel);
+
     if (chartBtn != null) {
       chartBtn.setVisible(a != null);
     }
@@ -161,7 +170,11 @@ public class AuctionRoomController {
     leave.setDisable(!open || !a.joined());
     bid.setDisable(!a.status().equals("RUNNING") || !a.joined());
     pay.setDisable(!a.status().equals("FINISHED") || !winner);
-    cancel.setDisable(!open && !a.status().equals("FINISHED"));
+    boolean running = a.status().equals("RUNNING");
+    boolean canCancel = admin
+            ? (open || running)
+            : (owner && open);
+    cancel.setDisable(!canCancel);
 
     history.getItems().setAll(a.bids().reversed());
     countDown.start(a);
