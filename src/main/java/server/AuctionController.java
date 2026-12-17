@@ -317,7 +317,7 @@ public class AuctionController {
   private static String text(Map<String, String> params, String key) {
     String value = params.get(key);
     if (value == null || value.isBlank()) {
-      throw new AuctionException("Thiếu thông tin: " + key);
+      throw new AuctionException("Thiếu thông tin");
     }
     return value.trim();
   }
@@ -358,20 +358,20 @@ public class AuctionController {
 
   private static String details(Item item) {
     if (item instanceof Electronics e) {
-      return "Điện tử, hãng " + e.getBrand() + ", bảo hành " + e.getWarranty() + " tháng";
+      return "Điện tử - Hãng " + e.getBrand() + "- Bảo hành " + e.getWarranty() + " tháng";
     }
     if (item instanceof Art a) {
-      return "Nghệ thuật, tác giả " + a.getArtist() + ", được sáng tác năm " + a.getCreationYear();
+      return "Nghệ thuật - Tác giả " + a.getArtist() + "- Được sáng tác năm " + a.getCreationYear();
     }
     Vehicle v = (Vehicle) item;
-    return "Phương tiện, hãng "
+    return "Phương tiện - Hãng "
         + v.getBrand()
-        + ", đã sử dụng được "
+        + " - Đã sử dụng được "
         + v.getModelYear()
-        + " năm";
-//        + ", đã đi ";
-//        + v.getMileage()
-//        + " km";
+        + " năm"
+        + "- Đã đi được "
+        + v.getMileage()
+        + " km";
   }
 
   private static String name(String userId) {

@@ -146,7 +146,8 @@ public class AuctionRoomController {
 
     title.setText(a.itemName() + " - " + a.status());
     details.setText(
-            a.description()
+                    "Mô tả: " +
+                    a.description()
                     + "\n"
                     + a.itemInfo()
                     + "\nGiá khởi điểm: "

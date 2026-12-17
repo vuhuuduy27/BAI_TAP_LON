@@ -33,6 +33,9 @@ public class ProductController {
   private TextField number;
 
   @FXML
+  private TextField mileage;
+
+  @FXML
   private TextField price;
 
   @FXML
@@ -79,8 +82,8 @@ public class ProductController {
                     "name", name.getText(),
                     "description", description.getText(),
                     "maker", maker.getText(),
-                    "number", number.getText()));
-//                    "mileage", mileage == null ? "" : mileage.getText()));
+                    "number", number.getText(),
+                    "mileage", mileage == null ? "" : mileage.getText()));
   }
 
   @FXML
@@ -125,6 +128,14 @@ public class ProductController {
   }
 
   private void updatePrompts(String selectedType) {
+
+    boolean isVehicle = "VEHICLE".equals(selectedType);
+    mileage.setDisable(!isVehicle);
+    mileage.setPromptText("Số km đã đi");
+    if (!isVehicle) {
+      mileage.clear();
+    }
+
     if (selectedType == null) {
       return;
     }
