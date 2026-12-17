@@ -267,18 +267,23 @@ public class AuctionController {
           payments.settleAuction(auctionId);
           return null;
         });
-    commands.put(
-        "cancel",
-        (s, p) -> {
-          as(s, Admin.class);
-          Auction auction = auctions.getAuction(text(p, "auctionId"));
-          require(auction != null, "Không tìm thấy phiên");
-          // OPEN: hủy và hoàn cọc. FINISHED chưa trả tiền: tịch thu cọc người thắng.
-          return require(
-              auctions.cancelAuction(auction.getId()) || payments.settleAuction(auction.getId()),
-              "Chỉ hủy được phiên chưa bắt đầu hoặc đã kết thúc mà chưa thanh toán");
-        });
-    commands.put(
+      commands.put(
+              "cancel",
+              (s, p) -> {
+                  // Lấy tài khoản đang đăng nhập trong Session.
+                  User requester = s.getUser();
+
+                  // Lấy ID phiên đấu giá cần hủy.
+                  String auctionId = text(p, "auctionId");
+
+                  // Gửi yêu cầu xuống AuctionService để kiểm tra quyền
+                  // và thực hiện nghiệp vụ hủy phiên.
+                  return require(
+                          auctions.cancelAuction(requester, auctionId),
+                          "Không thể hủy phiên: không đủ quyền, "
+                                  + "không phải chủ sở hữu hoặc phiên không ở trạng thái cho phép");
+              });
+      commands.put(
         "listUsers",
         (s, p) -> {
           as(s, Admin.class);
