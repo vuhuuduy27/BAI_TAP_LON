@@ -93,7 +93,7 @@
             </HBox>
         </VBox>
 
-        <!-- Nút Hủy phiên (chỉ hiện khi đăng nhập bằng ADMIN) -->
+        <!-- Nút Hủy phiên (Admin hoặc Seller sở hữu phiên) -->
         <Button fx:id="cancel" text="Hủy phiên" onAction="#cancel"
                 style="-fx-background-color: #fee2e2; -fx-text-fill: #dc2626; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 15; -fx-cursor: hand;"/>
 
