@@ -16,7 +16,7 @@ public class Auction implements java.io.Serializable {
   private long currentPrice;
   private final long requiredDeposit;
   private final LocalDateTime startTime;
-  private final LocalDateTime endTime;
+  private LocalDateTime endTime;
   private AuctionStatus status = AuctionStatus.OPEN;
   private String leadingBidderId;
   private final Map<String, Bidder> participants = new HashMap<>();
@@ -25,6 +25,9 @@ public class Auction implements java.io.Serializable {
   private transient List<AuctionObserver> observers = new ArrayList<>();
   private boolean paymentCompleted;
   private boolean settled;
+
+  private long snipeWindowSeconds = 30; // X
+  private long extendSeconds = 60; // Y
 
   /** Khởi tạo phiên đấu giá, kiểm tra dữ liệu đầu vào và thiết lập giá/trạng thái ban đầu. */
   public Auction(
@@ -125,10 +128,21 @@ public class Auction implements java.io.Serializable {
     }
   }
 
-  /** Hủy phiên nếu phiên vẫn còn ở trạng thái OPEN. */
+
+  /**
+   * Hủy phiên đấu giá nếu phiên đang OPEN hoặc RUNNING.
+   *
+   * Admin có thể hủy phiên ở cả hai trạng thái này.
+   * Việc kiểm tra quyền Admin/Seller được thực hiện tại AuctionService.
+   */
   public synchronized boolean cancel() {
+    // Cập nhật trạng thái theo thời gian thực trước khi kiểm tra.
     refreshStatus();
-    if (status != AuctionStatus.OPEN) return false;
+    // Chỉ cho phép hủy phiên chưa bắt đầu hoặc đang diễn ra.
+    if (status != AuctionStatus.OPEN && status != AuctionStatus.RUNNING) {
+      return false;
+    }
+    // Chuyển trạng thái sang đã hủy.
     status = AuctionStatus.CANCELED;
     return true;
   }
@@ -176,6 +190,9 @@ public class Auction implements java.io.Serializable {
       currentPrice = bid.getAmount();
       leadingBidderId = bid.getBidderId();
       bids.add(bid);
+      if (!LocalDateTime.now().isBefore(endTime.minusSeconds(snipeWindowSeconds))) {
+        endTime = endTime.plusSeconds(extendSeconds);
+      }
       listeners = List.copyOf(observers);
     }
     // Không gọi code bên ngoài khi đang giữ khóa của Auction.
@@ -237,5 +254,11 @@ public class Auction implements java.io.Serializable {
       throws java.io.IOException, ClassNotFoundException {
     in.defaultReadObject();
     observers = new ArrayList<>();
+  }
+
+  /** Cấu hình vùng X giây cuối và số giây Y được gia hạn. */
+  public synchronized void configureAntiSniping(long windowSeconds, long extendBySeconds) {
+    snipeWindowSeconds = windowSeconds;
+    extendSeconds = extendBySeconds;
   }
 }
