@@ -13,17 +13,36 @@ import javafx.scene.control.TextField;
 
 /** Quản lý sản phẩm và mở phiên đấu giá (Seller). */
 public class ProductController {
-  @FXML private TableView<ItemDto> table;
-  @FXML private ComboBox<String> type;
-  @FXML private TextField name;
-  @FXML private TextField description;
-  @FXML private TextField maker;
-  @FXML private TextField number;
-  @FXML private TextField mileage;
-  @FXML private TextField price;
-  @FXML private TextField deposit;
-  @FXML private TextField delay;
-  @FXML private TextField duration;
+
+  @FXML
+  private TableView<ItemDto> table;
+
+  @FXML
+  private ComboBox<String> type;
+
+  @FXML
+  private TextField name;
+
+  @FXML
+  private TextField description;
+
+  @FXML
+  private TextField maker;
+
+  @FXML
+  private TextField number;
+
+  @FXML
+  private TextField price;
+
+  @FXML
+  private TextField deposit;
+
+  @FXML
+  private TextField delay;
+
+  @FXML
+  private TextField duration;
 
   private ClientModel model;
 
@@ -45,6 +64,10 @@ public class ProductController {
                         description.setText(now.description());
                       }
                     });
+
+    // Đặt trong initialize() (hoặc hàm khởi tạo sau khi đã nạp danh sách và chọn giá trị mặc định cho ComboBox)
+    type.valueProperty().addListener((obs, oldVal, newVal) -> updatePrompts(newVal));
+    updatePrompts(type.getValue()); // cập nhật ngay lần đầu mở tab
   }
 
   @FXML
@@ -56,8 +79,8 @@ public class ProductController {
                     "name", name.getText(),
                     "description", description.getText(),
                     "maker", maker.getText(),
-                    "number", number.getText(),
-                    "mileage", mileage == null ? "" : mileage.getText()));
+                    "number", number.getText()));
+//                    "mileage", mileage == null ? "" : mileage.getText()));
   }
 
   @FXML
@@ -99,6 +122,30 @@ public class ProductController {
 
   private void withSelected(String action, Map<String, String> params) {
     withSelected(action, params, data -> {});
+  }
+
+  private void updatePrompts(String selectedType) {
+    if (selectedType == null) {
+      return;
+    }
+    switch (selectedType) {
+      case "ELECTRONICS" -> {
+        maker.setPromptText("Hãng sản xuất");
+        number.setPromptText("Bảo hành (tháng)");
+      }
+      case "ART" -> {
+        maker.setPromptText("Tác giả");
+        number.setPromptText("Năm sáng tác");
+      }
+      case "VEHICLE" -> {
+        maker.setPromptText("Hãng xe");
+        number.setPromptText("Số năm đã sử dụng");
+      }
+      default -> {
+        maker.setPromptText("Hãng / Tác giả");
+        number.setPromptText("Bảo hành (tháng) / Năm");
+      }
+    }
   }
 
   private void showInfo(String message) {

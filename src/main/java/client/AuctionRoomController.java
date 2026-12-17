@@ -26,12 +26,6 @@ public class AuctionRoomController {
   @FXML
   private Label depositHint;
 
-  @FXML  private HBox infoRow;
-
-  @FXML  private Label leaderLabel;
-
-  @FXML  private Label depositHint;
-
   @FXML  private Label bidHint;
 
   @FXML

@@ -356,13 +356,14 @@ public class AuctionController {
       return "Điện tử, hãng " + e.getBrand() + ", bảo hành " + e.getWarranty() + " tháng";
     }
     if (item instanceof Art a) {
-      return "Nghệ thuật, tác giả " + a.getArtist() + ", năm " + a.getCreationYear();
+      return "Nghệ thuật, tác giả " + a.getArtist() + ", được sáng tác năm " + a.getCreationYear();
     }
     Vehicle v = (Vehicle) item;
     return "Phương tiện, hãng "
         + v.getBrand()
-        + ", đời "
-        + v.getModelYear();
+        + ", đã sử dụng được "
+        + v.getModelYear()
+        + " năm";
 //        + ", đã đi ";
 //        + v.getMileage()
 //        + " km";
