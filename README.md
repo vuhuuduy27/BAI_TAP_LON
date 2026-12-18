@@ -685,10 +685,11 @@ AuctionUET-BTL
 ---
 
 **Giảng viên hướng dẫn:** 
-`Thầy: Nguyễn Vũ Bình Dương và Thầy Phạm Bảo Phúc`
+Thầy: Nguyễn Vũ Bình Dương
+Thầy: Phạm Bảo Phúc
 
 ### Tài liệu và demo
-- 📦 Bản phát hành: `https://github.com/vuhuuduy27/BAI_TAP_LON/releases`
+- 📦 Bản phát hành: https://github.com/vuhuuduy27/BAI_TAP_LON/tree/main/package/output
 
 ---
 
